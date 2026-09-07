@@ -13,7 +13,7 @@ export const CABINET = {
   telephone: "05 22 44 73 51",
   telephoneHref: "tel:+212522447351",
   // Numéro WhatsApp officiel du cabinet, au format international sans "+".
-  whatsappNumber: "212522447351",
+  whatsappNumber: "212661296502",
   email: "fejjar.abdelkader@gmail.com",
   // Le site est consultable en français et en arabe ; les dossiers du
   // cabinet sont traités en langue arabe devant les juridictions marocaines.
