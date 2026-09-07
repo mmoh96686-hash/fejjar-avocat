@@ -264,6 +264,29 @@
       "phoneLabel": "Téléphone :",
       "domainLabel": "Domaine concerné :",
       "outro": "Merci de me communiquer vos disponibilités."
+    },
+    "chat": {
+      "headerStatus": "En ligne",
+      "greeting1": "Bonjour 👋",
+      "greeting2": "Bienvenue au Cabinet {nom}. Je vous aide à préparer votre demande avant de vous mettre en relation sur WhatsApp.",
+      "askDomain": "Quel est le domaine concerné par votre demande ?",
+      "askName": "Très bien. Pouvez-vous m'indiquer votre nom complet ?",
+      "namePlaceholder": "Votre nom complet",
+      "askPhone": "Merci {name}. Quel est votre numéro de téléphone ?",
+      "phonePlaceholder": "06 00 00 00 00",
+      "summaryIntro": "Parfait, voici le récapitulatif de votre demande :",
+      "summaryName": "Nom",
+      "summaryPhone": "Téléphone",
+      "summaryDomain": "Domaine",
+      "confirmQuestion": "Souhaitez-vous l'envoyer maintenant sur WhatsApp ?",
+      "send": "Envoyer sur WhatsApp",
+      "restart": "Recommencer",
+      "sentTitle": "Votre message est prêt.",
+      "sentText": "Il s'est ouvert dans WhatsApp. Notre cabinet vous répondra dans les meilleurs délais.",
+      "reopen": "Rouvrir WhatsApp",
+      "inputSend": "Envoyer",
+      "errorName": "Merci d'indiquer un nom valide (2 caractères minimum).",
+      "errorPhone": "Merci d'indiquer un numéro de téléphone valide."
     }
   },
   "cabinetPage": {
