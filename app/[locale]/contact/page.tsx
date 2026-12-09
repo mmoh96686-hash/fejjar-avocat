@@ -8,6 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { MapEmbed } from "@/components/ui/MapEmbed";
 import { CABINET } from "@/lib/constants";
 
 export async function generateMetadata({
@@ -66,15 +67,7 @@ export default async function ContactPage({
 
               <WhatsAppButton className="w-full justify-center sm:w-fit" />
 
-              <div className="aspect-[4/3] w-full border border-noir/10 overflow-hidden">
-                <iframe
-                  title={t("mapTitle")}
-                  className="w-full h-full grayscale"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src="https://www.google.com/maps?q=40+Rue+Abou+Rakrak+Benjdia+Casablanca&output=embed"
-                />
-              </div>
+              <MapEmbed />
             </div>
           </Reveal>
 

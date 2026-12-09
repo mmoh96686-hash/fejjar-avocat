@@ -35,8 +35,17 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(apiKey);
 
-    await resend.emails.send({
-      from: "Site Cabinet Fejjar <site@fejjar-avocat.ma>",
+    // The sender's domain must be verified in the Resend account (DNS
+    // records), otherwise Resend rejects the message. Overridable without a
+    // code change through CONTACT_FROM_EMAIL.
+    const from =
+      process.env.CONTACT_FROM_EMAIL ??
+      "Site Cabinet Fejjar <site@avocat-fejjar.com>";
+
+    // Resend does not throw on failure: it returns `{ error }`. Ignoring it
+    // would show the visitor a success message for an e-mail never sent.
+    const { error: sendError } = await resend.emails.send({
+      from,
       to: CABINET.email,
       replyTo: email,
       subject: `Demande de rendez-vous — ${objet} — ${nom}`,
@@ -51,6 +60,18 @@ export async function POST(req: NextRequest) {
         message,
       ].join("\n"),
     });
+
+    if (sendError) {
+      // Log the provider's error only, never the visitor's data.
+      console.error("Envoi Resend refusé :", {
+        name: sendError.name,
+        message: sendError.message,
+      });
+      return NextResponse.json(
+        { error: "Envoi impossible pour le moment." },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {

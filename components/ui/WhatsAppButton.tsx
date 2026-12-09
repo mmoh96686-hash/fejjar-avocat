@@ -395,14 +395,29 @@ function useIsMounted() {
   );
 }
 
+// Colours of the inline button, by background. Pass colours through `tone`,
+// never through `className` (see the note in components/ui/Button.tsx).
+const INLINE_TONES = {
+  // Light sections (default).
+  light: "border-dore text-dore-fonce hover:bg-dore hover:text-noir",
+  // Dark sections, gold outline (hero).
+  gold: "border-dore/60 text-dore hover:bg-dore hover:text-noir",
+  // Dark sections, neutral outline matching Button's "ghost" (closing band).
+  ghost:
+    "border-blanc-casse/40 text-blanc-casse hover:bg-dore hover:text-noir hover:border-dore",
+} as const;
+
 export function WhatsAppButton({
   domainSlug,
   variant = "inline",
+  tone = "light",
   className,
 }: {
   /** Pre-selects this domain in the modal (e.g. on a domain detail page). */
   domainSlug?: string;
   variant?: "inline" | "floating";
+  tone?: keyof typeof INLINE_TONES;
+  /** Layout only (margins, width…): colours go through `tone`. */
   className?: string;
 }) {
   const t = useTranslations("whatsapp");
@@ -439,7 +454,8 @@ export function WhatsAppButton({
         type="button"
         onClick={() => setOpen(true)}
         className={clsx(
-          "inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[13px] tracking-[0.12em] uppercase transition-colors duration-300 border border-dore text-dore-fonce hover:bg-dore hover:text-noir",
+          "inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[13px] tracking-[0.12em] uppercase transition-colors duration-300 border",
+          INLINE_TONES[tone],
           className
         )}
       >

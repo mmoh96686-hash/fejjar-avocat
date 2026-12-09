@@ -10,6 +10,9 @@ export const CABINET = {
   ville: "Casablanca",
   pays: "Maroc",
   adresse: "40, Rue Abou Rakrak, 2ème étage, N°6, Benjdia, Casablanca",
+  // Requête de recherche Google Maps (adresse sans étage ni numéro de bureau,
+  // pour un géocodage fiable).
+  mapsQuery: "40 Rue Abou Rakrak Benjdia Casablanca",
   telephone: "05 22 44 73 51",
   telephoneHref: "tel:+212522447351",
   // Numéro WhatsApp officiel du cabinet, au format international sans "+".
@@ -19,7 +22,10 @@ export const CABINET = {
   // cabinet sont traités en langue arabe devant les juridictions marocaines.
   langueTraitementDossiers: "Arabe",
   horaires: "Lundi – Vendredi · 9h00 – 17h00",
-  siteUrl: "https://www.fejjar-avocat.ma",
+  // Domaine de production réel (sans « www », qui ne résout pas). Toutes les
+  // URL absolues en dépendent : canonical, hreflang, Open Graph, sitemap,
+  // robots.txt et données structurées.
+  siteUrl: "https://avocat-fejjar.com",
 } as const;
 
 /** Returns the cabinet's display name for the given locale. */

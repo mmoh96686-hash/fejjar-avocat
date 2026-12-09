@@ -19,10 +19,10 @@ export async function FinalCTA() {
             {t("title")}
           </h2>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <Button href="/contact" variant="primary" className="bg-dore border-dore text-noir hover:bg-transparent hover:text-dore">
+            <Button href="/contact" variant="accent">
               {t("ctaPrimary")}
             </Button>
-            <WhatsAppButton className="border-blanc-casse/40 text-blanc-casse hover:bg-dore hover:text-noir hover:border-dore" />
+            <WhatsAppButton tone="ghost" />
             <Button href={CABINET.telephoneHref} variant="ghost" external>
               {t("ctaCall")}
             </Button>

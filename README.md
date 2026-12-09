@@ -102,8 +102,8 @@ WhatsApp) fonctionne normalement.
    avec votre clé Resend.
 5. Déployez. Le site est disponible sur un sous-domaine `*.vercel.app`.
 6. Dans **Settings → Domains**, ajoutez votre nom de domaine définitif
-   (ex. `fejjar-avocat.ma`) et suivez les instructions DNS fournies par
-   Vercel.
+   (actuellement `avocat-fejjar.com`) et suivez les instructions DNS
+   fournies par Vercel.
 7. Vérifiez que `siteUrl` dans `lib/constants.ts` correspond bien au nom
    de domaine définitif (utilisé pour le SEO, le sitemap et les données
    structurées, dans les deux langues).
@@ -115,7 +115,9 @@ WhatsApp) fonctionne normalement.
 - [ ] Ajouter les photographies définitives (portrait de Maître Fejjar,
       cabinet) dans `public/images/`.
 - [ ] Configurer un compte Resend avec un domaine d'envoi vérifié
-      (`site@fejjar-avocat.ma`) pour la délivrabilité des e-mails.
+      (`avocat-fejjar.com`, expéditeur par défaut `site@avocat-fejjar.com`,
+      modifiable via `CONTACT_FROM_EMAIL`). Sans domaine vérifié, le
+      formulaire affiche une erreur au visiteur au lieu d'un faux succès.
 - [ ] Relire et valider les traductions arabes avec un locuteur natif /
       juriste marocain, en particulier les pages juridiques (mentions
       légales, politique de confidentialité).

@@ -5,7 +5,11 @@ import clsx from "clsx";
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
+  // Pass colours through `variant`, never through `className`: `clsx` does not
+  // resolve conflicting Tailwind classes, so `className="bg-dore"` on top of
+  // `bg-noir` can silently lose (this once made the main CTA black on black).
+  // Use `className` for layout only (margins, width…).
+  variant?: "primary" | "secondary" | "ghost" | "accent";
   className?: string;
   external?: boolean;
 };
@@ -27,6 +31,9 @@ export function Button({
       "bg-transparent text-noir border-noir hover:bg-noir hover:text-blanc-casse",
     ghost:
       "bg-transparent text-blanc-casse border-blanc-casse/40 hover:border-dore hover:text-dore",
+    // Gold call to action for dark sections (hero, closing band).
+    accent:
+      "bg-dore text-noir border-dore hover:bg-transparent hover:text-dore",
   };
 
   const cls = clsx(base, styles[variant], className);

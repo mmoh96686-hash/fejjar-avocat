@@ -51,10 +51,10 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <Button href="/contact" variant="primary" className="bg-dore border-dore text-noir hover:bg-transparent hover:text-dore">
+            <Button href="/contact" variant="accent">
               {t("ctaPrimary")}
             </Button>
-            <WhatsAppButton variant="inline" className="border-dore/60 text-dore hover:bg-dore hover:text-noir" />
+            <WhatsAppButton variant="inline" tone="gold" />
             <Button href={CABINET.telephoneHref} variant="ghost" external>
               <bdi dir="ltr">{CABINET.telephone}</bdi>
             </Button>

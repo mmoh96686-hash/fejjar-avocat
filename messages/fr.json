@@ -203,6 +203,9 @@
     "title": "Prenez rendez-vous avec le cabinet.",
     "description": "Décrivez votre situation par e-mail ou WhatsApp, un membre du cabinet vous recontacte sous 24 heures ouvrées.",
     "mapTitle": "Localisation du cabinet",
+    "mapNotice": "La carte est fournie par Google Maps. Elle ne se charge qu'à votre demande, car son affichage transmet des données de navigation à Google.",
+    "mapLoad": "Afficher la carte",
+    "mapOpen": "Ouvrir dans Google Maps",
     "orDivider": "ou"
   },
   "contactForm": {
