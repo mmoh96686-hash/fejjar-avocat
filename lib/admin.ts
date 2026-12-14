@@ -8,7 +8,7 @@
  * les réglages du projet sur keystatic.cloud). Ce nom n'est pas un secret.
  * Tant qu'il est vide, l'administration ne fonctionne qu'en local (npm run dev) et reste fermée en ligne.
  */
-export const PROJET_CLOUD: string = "";
+export const PROJET_CLOUD: string = "cabinet-fejjar/fejjar-avocat";
 
 export const adminCloud = PROJET_CLOUD !== "";
 
