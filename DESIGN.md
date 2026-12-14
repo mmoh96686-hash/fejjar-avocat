@@ -178,4 +178,4 @@ règles ci-dessous (un seul rayon, l'or sur l'action, pas de cadre vide, pas de 
 ## Questions ouvertes
 - Portrait et photographies du cabinet : à fournir par le client.
 - Parcours de Maître Fejjar (année d'inscription, diplômes) pour la page Cabinet.
-- Orthographe arabe du nom (« الفجار » retenue sur le site) et de l'adresse en arabe : à confirmer.
+- Adresse en arabe : à confirmer. (Nom arabe confirmé par le propriétaire le 14/12/2026 : « عبد القادر فجار », sans « ال ».)
