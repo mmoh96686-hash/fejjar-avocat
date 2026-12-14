@@ -1,27 +1,34 @@
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Practice } from "@/components/sections/Practice";
-import { WhyUs } from "@/components/sections/WhyUs";
-import { Method } from "@/components/sections/Method";
-import { Stats } from "@/components/sections/Stats";
-import { FAQPreview } from "@/components/sections/FAQPreview";
-import { BlogPreview } from "@/components/sections/BlogPreview";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { Hero } from "@/components/accueil/Hero";
+import { Domaines } from "@/components/accueil/Domaines";
+import { Methode } from "@/components/accueil/Methode";
+import { Cabinet } from "@/components/accueil/Cabinet";
+import { Questions } from "@/components/accueil/Questions";
+import { RendezVous } from "@/components/accueil/RendezVous";
 
-export default function HomePage() {
+/*
+  type: service
+  deal: hero photo, nav nav-centre, close close-type, footer footer-dark, rhythm dark-band (#cabinet),
+        buttons block, mark ring, palette white-link-blue, pairing source-serif, radius soft
+  moments: aucun (photos retirées) ; thème noir cassé, poussière dorée et verre sur tout le site
+*/
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+
   return (
     <>
       <Hero />
-      <About />
-      <Practice />
-      <WhyUs />
-      <Stats />
-      <Method />
-      <FAQPreview />
-      <BlogPreview />
-      <ContactSection />
-      <FinalCTA />
+      <Domaines />
+      <Methode />
+      <Cabinet />
+      <Questions />
+      <RendezVous />
     </>
   );
 }

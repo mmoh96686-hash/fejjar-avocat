@@ -8,6 +8,9 @@ import { CABINET, getCabinetName } from "@/lib/constants";
  * "/domaines/droit-civil", or "" for the homepage) — the French (default)
  * locale is unprefixed and Arabic is served under /ar, per routing.ts.
  */
+/** La langue Open Graph de chaque version du site. */
+export const OG_LOCALE: Record<string, string> = { fr: "fr_MA", en: "en_GB", ar: "ar_MA" };
+
 export function buildAlternates(locale: string, pathname: string) {
   const languages = Object.fromEntries(
     routing.locales.map((l) => [
@@ -53,18 +56,16 @@ export function buildPageMetadata({
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
-      locale: locale === "ar" ? "ar_MA" : "fr_MA",
+      locale: OG_LOCALE[locale] ?? "fr_MA",
       url: alternates.canonical,
       siteName: getCabinetName(locale),
       title,
       description,
-      images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/og-cover.jpg"],
     },
   };
 }

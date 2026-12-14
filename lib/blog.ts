@@ -1,11 +1,12 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked } from "marked";
 import type { Locale } from "@/i18n/routing";
 
 const DIRS: Record<Locale, string> = {
   fr: path.join(process.cwd(), "content/blog"),
+  en: path.join(process.cwd(), "content/blog-en"),
   ar: path.join(process.cwd(), "content/blog-ar"),
 };
 
@@ -15,8 +16,14 @@ export type BlogPost = {
   excerpt: string;
   date: string;
   domaine: string;
+  /** Date de la dernière mise à jour du contenu, si elle diffère de la publication. */
+  updated?: string;
+  /** « guide » pour un guide pratique, « article » sinon. */
+  type: "article" | "guide";
+  /** Durée de lecture estimée, en minutes (200 mots par minute). */
+  minutes: number;
   content: string;
-  /** True when this post is served in French because no Arabic translation exists yet. */
+  /** True when this post is served in French because no translation exists yet in this language. */
   isFallback: boolean;
 };
 
@@ -25,16 +32,27 @@ function readDir(dir: string) {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"));
 }
 
+/** Keystatic écrit les dates sans guillemets : gray-matter en fait des objets Date. */
+function jour(v: unknown): string {
+  return v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
+}
+
 function readPost(dir: string, file: string) {
   const slug = file.replace(/\.mdx$/, "");
   const raw = fs.readFileSync(path.join(dir, file), "utf-8");
   const { data, content } = matter(raw);
+  const mots = content.split(/\s+/).filter(Boolean).length;
   return {
     slug,
     title: data.title as string,
     excerpt: data.excerpt as string,
-    date: data.date as string,
+    date: jour(data.date),
     domaine: data.domaine as string,
+    updated: data.updated ? jour(data.updated) : undefined,
+    type: (data.type === "guide" ? "guide" : "article") as "article" | "guide",
+    minutes: Math.max(1, Math.round(mots / 200)),
+    // un brouillon (draft: true) reste invisible sur le site tant qu'il n'est pas relu et publié
+    draft: data.draft === true,
     content,
   };
 }
@@ -42,29 +60,57 @@ function readPost(dir: string, file: string) {
 /** All posts for a locale. Falls back to the French post (flagged) when missing in Arabic. */
 export function getAllPosts(locale: Locale): BlogPost[] {
   const frFiles = readDir(DIRS.fr);
-  const arSlugs = new Set(readDir(DIRS.ar).map((f) => f.replace(/\.mdx$/, "")));
+  const traduits = new Set(locale === "fr" ? [] : readDir(DIRS[locale]).map((f) => f.replace(/\.mdx$/, "")));
 
-  const posts = frFiles.map((file) => {
+  const posts = frFiles.flatMap((file) => {
     const slug = file.replace(/\.mdx$/, "");
-    if (locale === "ar" && arSlugs.has(slug)) {
-      return { ...readPost(DIRS.ar, `${slug}.mdx`), isFallback: false };
+    const fr = readPost(DIRS.fr, file);
+    if (fr.draft) return [];
+    if (locale !== "fr" && traduits.has(slug)) {
+      const traduit = readPost(DIRS[locale], `${slug}.mdx`);
+      // une traduction en brouillon : on garde le français, signalé
+      if (!traduit.draft) return [{ ...traduit, isFallback: false }];
     }
-    return { ...readPost(DIRS.fr, file), isFallback: locale === "ar" };
+    return [{ ...fr, isFallback: locale !== "fr" }];
   });
 
-  return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+  return posts
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .map(({ draft, ...p }) => p)
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export function getPostBySlug(locale: Locale, slug: string): BlogPost | undefined {
   return getAllPosts(locale).find((p) => p.slug === slug);
 }
 
+/** Jusqu'à trois articles à lire ensuite : le même domaine d'abord, puis les plus récents. */
+export function getRelated(locale: Locale, post: BlogPost, max = 3): BlogPost[] {
+  const autres = getAllPosts(locale).filter((p) => p.slug !== post.slug);
+  const proches = autres.filter((p) => p.domaine === post.domaine);
+  return [...proches, ...autres.filter((p) => p.domaine !== post.domaine)].slice(0, max);
+}
+
+/**
+ * Le rendu des articles : le Markdown normal (titres, gras, listes, liens), mais tout HTML
+ * brut est affiché comme du texte. Un article modifié depuis l'admin ne peut donc pas
+ * glisser de script ni de formulaire sur le site.
+ */
+const echapper = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const rendu = new Marked({
+  renderer: {
+    html(token) {
+      return echapper(token.text);
+    },
+  },
+});
+
 export function renderMarkdown(md: string): string {
-  return marked.parse(md, { async: false }) as string;
+  return rendu.parse(md, { async: false }) as string;
 }
 
 export function formatDate(date: string, locale: Locale): string {
-  return new Date(date).toLocaleDateString(locale === "ar" ? "ar-MA" : "fr-FR", {
+  return new Date(date).toLocaleDateString(locale === "ar" ? "ar-MA" : locale === "en" ? "en-GB" : "fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",

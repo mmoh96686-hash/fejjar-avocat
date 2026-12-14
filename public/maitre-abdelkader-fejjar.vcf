@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Fejjar;Abdelkader;;Maître;
+FN:Maître Abdelkader Fejjar
+ORG:Cabinet de Maître Abdelkader Fejjar
+TITLE:Avocat au Barreau de Casablanca
+TEL;TYPE=WORK,VOICE:+212522447351
+TEL;TYPE=CELL:+212661296502
+EMAIL;TYPE=WORK:fejjar.abdelkader@gmail.com
+ADR;TYPE=WORK:;2ème étage, N°6;40, Rue Abou Rakrak, Benjdia;Casablanca;;;Maroc
+URL:https://avocat-fejjar.com
+NOTE:Du lundi au vendredi, de 9 h à 17 h. WhatsApp : +212 661 29 65 02.
+END:VCARD

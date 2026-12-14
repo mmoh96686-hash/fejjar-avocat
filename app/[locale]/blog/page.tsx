@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
-import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/sections/PageHero";
-import { Reveal } from "@/components/ui/Reveal";
 import { getAllPosts, formatDate } from "@/lib/blog";
+import { lp } from "@/lib/paths";
+import { PageHead } from "@/components/site/PageHead";
+import { FilAriane } from "@/components/site/FilAriane";
+import { FiltreArticles, type CarteArticle } from "@/components/site/FiltreArticles";
 
 export async function generateMetadata({
   params,
@@ -32,52 +32,35 @@ export default async function BlogPage({
   setRequestLocale(locale as Locale);
 
   const t = await getTranslations("blogPage");
-  const posts = getAllPosts(locale as Locale);
+  const tous = getAllPosts(locale as Locale);
+  const carte = (p: (typeof tous)[number]): CarteArticle => ({
+    slug: p.slug,
+    href: lp(locale, `/blog/${p.slug}`),
+    title: p.title,
+    excerpt: p.excerpt,
+    domaine: p.domaine,
+    date: p.date,
+    dateTexte: formatDate(p.date, locale as Locale),
+    isFallback: p.isFallback,
+  });
+  const guides = tous.filter((p) => p.type === "guide");
+  const posts = tous.filter((p) => p.type !== "guide");
 
   return (
-    <>
-      <PageHero
-        eyebrow={t("eyebrow")}
-        title={t("title")}
-        description={t("description")}
-      />
-
-      <section className="py-24 md:py-32">
-        <Container>
-          <div className="grid grid-cols-1 gap-x-10">
-            {posts.map((post, i) => (
-              <Reveal key={post.slug} delay={i * 0.04}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 border-t border-noir/10"
-                >
-                  <div className="max-w-2xl">
-                    <span className="text-[11px] uppercase tracking-[0.15em] text-dore-fonce">
-                      {post.domaine} · {formatDate(post.date, locale as Locale)}
-                    </span>
-                    <h2 className="mt-2 font-display text-2xl group-hover:text-dore-fonce transition-colors">
-                      {post.title}
-                    </h2>
-                    <p className="mt-2 text-sm text-noir/60 leading-relaxed">
-                      {post.excerpt}
-                    </p>
-                    {post.isFallback && (
-                      <p className="mt-2 text-xs text-noir/40 italic">
-                        {t("frenchOnlyNotice")}
-                      </p>
-                    )}
-                  </div>
-                  <ArrowUpRight
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-noir/30 group-hover:text-dore-fonce group-hover:translate-x-1 group-hover:-translate-y-1 transition-all rtl:group-hover:-translate-x-1"
-                  />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-    </>
+    <div className="page">
+      <FilAriane locale={locale} etapes={[{ cle: "nav.articles", chemin: "/blog" }]} />
+      <div className="wrap">
+        <PageHead titre={t("title")} lead={t("description")} />
+        <FiltreArticles articles={posts.map(carte)} tous={t("tous")} libelle={t("filtre")} />
+        {guides.length > 0 && (
+          <section className="guides" aria-labelledby="guides-h">
+            <h2 id="guides-h">{t("guidesTitre")}</h2>
+            <p className="guides__lead">{t("guidesLead")}</p>
+            <FiltreArticles articles={guides.map(carte)} tous={t("tous")} libelle={t("filtre")} />
+          </section>
+        )}
+        {tous.some((p) => p.isFallback) && <p className="notice" style={{ marginTop: "var(--s-7)" }}>{t("frenchOnlyNotice")}</p>}
+      </div>
+    </div>
   );
 }

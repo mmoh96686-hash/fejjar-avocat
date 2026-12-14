@@ -1,6 +1,15 @@
 {
   "common": {
-    "hours": "Lundi – Vendredi · 9h00 – 17h00"
+    "hours": "Du lundi au vendredi, de 9 h à 17 h",
+    "etage": "2ème étage, porte N°6",
+    "appeler": "Appeler le cabinet",
+    "itineraire": "Itinéraire",
+    "ecrire": "Écrire au cabinet",
+    "nouvelOnglet": "s'ouvre dans un nouvel onglet",
+    "telephone": "Téléphone",
+    "email": "E-mail",
+    "adresse": "Adresse",
+    "horairesTitre": "Horaires"
   },
   "meta": {
     "titleDefault": "Maître Abdelkader Fejjar — Avocat au Barreau de Casablanca",
@@ -45,63 +54,16 @@
     "blog": "Blog",
     "faq": "FAQ",
     "contact": "Contact",
-    "bookAppointment": "Prendre rendez-vous"
+    "bookAppointment": "Prendre rendez-vous",
+    "domainesCourt": "Domaines"
   },
   "header": {
     "tagline": "Avocat au Barreau de Casablanca",
     "langSwitchLabel": "Langue",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
-  },
-  "footer": {
-    "intro": "Cabinet d'avocats basé à Casablanca, au service des particuliers, des entrepreneurs et des sociétés. Un accompagnement rigoureux, discret et personnalisé, à chaque étape de votre dossier.",
-    "domainesTitle": "Domaines",
-    "cabinetTitle": "Cabinet",
-    "rights": "Tous droits réservés.",
-    "mentionsLegales": "Mentions légales",
-    "politiqueConfidentialite": "Politique de confidentialité"
-  },
-  "hero": {
-    "eyebrow": "Avocat au Barreau de Casablanca",
-    "titleLine1": "Une défense juridique",
-    "titleLine2": "rigoureuse et discrète.",
-    "description": "Maître Abdelkader Fejjar accompagne particuliers, entrepreneurs et sociétés à Casablanca en droit du travail, recouvrement, famille, commercial, pénal, civil et immobilier, avec rigueur, discrétion et un suivi personnalisé de chaque dossier.",
-    "ctaPrimary": "Prendre rendez-vous",
-    "ctaWhatsapp": "Rendez-vous WhatsApp",
-    "tagRight": "Écoute · Rigueur · Discrétion"
-  },
-  "about": {
-    "eyebrow": "Le Cabinet",
-    "title": "Une pratique fondée sur l'exigence et la confidentialité.",
-    "p1": "Installé à Casablanca, le cabinet de Maître Abdelkader Fejjar accompagne une clientèle exigeante : particuliers, entrepreneurs, commerçants et sociétés en quête d'une prise en charge juridique rigoureuse et d'une défense déterminée.",
-    "p2": "Chaque dossier fait l'objet d'une analyse personnalisée et d'un suivi rigoureux. Le cabinet privilégie l'écoute, la précision juridique et une communication directe et transparente avec ses clients.",
-    "cta": "Découvrir le cabinet"
-  },
-  "practice": {
-    "eyebrow": "Domaines d'intervention",
-    "title": "Un accompagnement juridique complet."
-  },
-  "whyUs": {
-    "eyebrow": "Pourquoi ce cabinet",
-    "title": "Ce qui distingue notre accompagnement.",
-    "items": [
-      {
-        "title": "Professionnalisme et rigueur",
-        "text": "Chaque dossier est traité avec la même exigence méthodique, de l'analyse initiale jusqu'à sa résolution."
-      },
-      {
-        "title": "Écoute et accompagnement personnalisé",
-        "text": "Un temps d'écoute réel est accordé à chaque client, pour une stratégie juridique adaptée à sa situation propre."
-      },
-      {
-        "title": "Discrétion absolue",
-        "text": "Chaque dossier est traité avec une confidentialité stricte, dans le respect du secret professionnel."
-      },
-      {
-        "title": "Disponibilité réelle",
-        "text": "Un interlocuteur unique, joignable et réactif, du premier échange jusqu'à la clôture du dossier."
-      }
-    ]
+    "closeMenu": "Fermer le menu",
+    "appelerAria": "Appeler le cabinet au {numero}",
+    "menu": "Menu"
   },
   "method": {
     "eyebrow": "Méthode de travail",
@@ -128,31 +90,6 @@
         "text": "Accompagnement jusqu'à la résolution du dossier et exécution de la décision."
       }
     ]
-  },
-  "stats": {
-    "items": [
-      {
-        "value": "100%",
-        "label": "dossiers suivis personnellement"
-      },
-      {
-        "value": "24h",
-        "label": "délai de réponse moyen"
-      },
-      {
-        "value": "8",
-        "label": "domaines de compétence"
-      },
-      {
-        "value": "1",
-        "label": "interlocuteur unique, du début à la fin"
-      }
-    ]
-  },
-  "faqPreview": {
-    "eyebrow": "Questions fréquentes",
-    "title": "Les réponses aux questions les plus posées.",
-    "ctaAll": "Toutes les questions"
   },
   "faqPage": {
     "eyebrow": "FAQ",
@@ -181,22 +118,19 @@
       "a": "La durée varie fortement selon la nature du dossier et la juridiction saisie. Une estimation réaliste vous sera communiquée après l'analyse initiale de votre situation."
     }
   ],
-  "blogPreview": {
-    "eyebrow": "Le blog",
-    "title": "Repères juridiques et actualités.",
-    "ctaAll": "Tous les articles"
-  },
   "blogPage": {
     "eyebrow": "Blog",
     "title": "Repères juridiques et actualités.",
     "description": "Des articles pour comprendre vos droits et anticiper vos démarches, rédigés par le cabinet.",
     "backToBlog": "Retour au blog",
-    "frenchOnlyNotice": "Cet article est actuellement disponible en français uniquement. Sa version arabe sera publiée prochainement."
-  },
-  "contactSection": {
-    "eyebrow": "Contact",
-    "title": "Parlons de votre situation.",
-    "description": "Décrivez votre demande par e-mail ou WhatsApp, un membre du cabinet vous recontacte sous 24 heures ouvrées."
+    "frenchOnlyNotice": "Cet article est actuellement disponible en français uniquement. Sa version arabe sera publiée prochainement.",
+    "lecture": "{n} min de lecture",
+    "misAJour": "Mis à jour le",
+    "aLire": "À lire aussi",
+    "tous": "Tous",
+    "filtre": "Filtrer par domaine",
+    "guidesTitre": "Guides pratiques",
+    "guidesLead": "Des repères pas à pas pour préparer une démarche."
   },
   "contactPage": {
     "eyebrow": "Contact",
@@ -217,7 +151,7 @@
     "domaine": "Domaine concerné",
     "domaineSelect": "Sélectionnez un domaine",
     "message": "Votre message",
-    "consent": "J'accepte que mes informations soient utilisées par le cabinet pour traiter ma demande, conformément à la",
+    "consent": "J'accepte que mes informations soient utilisées par le cabinet pour traiter ma demande, et transférées pour cela aux prestataires techniques du site situés hors du Maroc, conformément à la",
     "consentLink": "politique de confidentialité",
     "submit": "Envoyer ma demande",
     "sending": "Envoi en cours",
@@ -230,16 +164,10 @@
       "telephone": "Veuillez indiquer un numéro valide.",
       "objet": "Veuillez préciser l'objet de votre demande.",
       "domaine": "Veuillez sélectionner un domaine.",
-      "message": "Merci de détailler votre demande (20 caractères minimum).",
+      "message": "Merci de décrire brièvement votre demande (10 caractères minimum).",
       "consentement": "Le consentement est requis pour être recontacté."
-    }
-  },
-  "finalCta": {
-    "eyebrow": "Un dossier à évoquer ?",
-    "title": "Prenez rendez-vous avec le cabinet dès aujourd'hui.",
-    "ctaPrimary": "Prendre rendez-vous",
-    "ctaWhatsapp": "Rendez-vous WhatsApp",
-    "ctaCall": "Appeler le cabinet"
+    },
+    "facultatif": "(facultatif)"
   },
   "whatsapp": {
     "buttonLabel": "WhatsApp",
@@ -290,7 +218,8 @@
       "inputSend": "Envoyer",
       "errorName": "Merci d'indiquer un nom valide (2 caractères minimum).",
       "errorPhone": "Merci d'indiquer un numéro de téléphone valide."
-    }
+    },
+    "nouvelOnglet": "s'ouvre dans un nouvel onglet"
   },
   "cabinetPage": {
     "heroTitle": "Un avocat, une méthode, une exigence constante.",
@@ -354,13 +283,15 @@
     "donneesTitle": "Données collectées",
     "donneesText": "Lorsque vous utilisez le formulaire de contact ou le service de prise de rendez-vous WhatsApp de ce site, les données suivantes sont collectées : nom, adresse e-mail, numéro de téléphone, domaine juridique concerné et contenu de votre message.",
     "finaliteTitle": "Finalité du traitement",
-    "finaliteText": "Ces données sont exclusivement utilisées par le cabinet afin de traiter votre demande de rendez-vous et de vous recontacter. Elles ne sont ni cédées ni vendues à des tiers.",
+    "finaliteText": "Ces données sont utilisées par le cabinet uniquement pour traiter votre demande de rendez-vous et vous recontacter. Elles ne sont ni vendues ni utilisées à d'autres fins.",
+    "destinatairesTitle": "Destinataires et transferts hors du Maroc",
+    "destinatairesText": "Vos données sont destinées au seul cabinet. Pour fonctionner, le site fait appel à des prestataires techniques qui les traitent pour son compte : Vercel Inc. (hébergement du site et mesure d'audience, États-Unis), Resend (envoi des e-mails du formulaire, États-Unis) et Google LLC (messagerie du cabinet, Gmail, États-Unis). Vos données sont donc transférées hors du Maroc ; en envoyant le formulaire, vous consentez expressément à ce transfert, qui sert uniquement au traitement de votre demande.",
     "dureeTitle": "Durée de conservation",
     "dureeText": "Les données transmises via le formulaire de contact sont conservées pendant la durée nécessaire au traitement de votre demande, puis archivées conformément aux obligations légales applicables à la profession d'avocat.",
     "droitsTitle": "Vos droits",
-    "droitsText": "Conformément à la législation applicable en matière de protection des données personnelles, vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant. Pour exercer ces droits, vous pouvez contacter le cabinet à l'adresse fejjar.abdelkader@gmail.com.",
+    "droitsText": "Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition, pour des motifs légitimes, au traitement des données vous concernant. Pour exercer ces droits, vous pouvez contacter le cabinet à l'adresse fejjar.abdelkader@gmail.com. Vous pouvez également saisir la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP).",
     "cookiesTitle": "Cookies",
-    "cookiesText": "Ce site n'utilise pas de cookies publicitaires ou de suivi à des fins commerciales. Seuls des éléments techniques nécessaires au bon fonctionnement du site peuvent être utilisés.",
+    "cookiesText": "Ce site n'utilise pas de cookies publicitaires ou de suivi. Seuls des éléments techniques nécessaires à son fonctionnement sont utilisés (par exemple, la mémorisation de vos préférences d'affichage dans votre navigateur). Le site mesure sa fréquentation avec Vercel Web Analytics, sans cookie : votre adresse IP sert seulement à calculer un identifiant pseudonymisé valable une journée, et n'est pas conservée. Seuls des chiffres globaux sont gardés (pages vues, pays, type d'appareil).",
     "securiteTitle": "Sécurité",
     "securiteText": "Des mesures techniques raisonnables sont mises en œuvre pour protéger les données transmises via ce site contre tout accès non autorisé.",
     "whatsappTitle": "Prise de rendez-vous via WhatsApp",
@@ -466,6 +397,224 @@
           "Mise en relation avec des confrères spécialisés si besoin"
         ]
       }
+    }
+  },
+  "site": {
+    "skip": "Aller au contenu",
+    "nav": {
+      "cabinet": "Le cabinet",
+      "domaines": "Domaines",
+      "articles": "Blog",
+      "questions": "FAQ",
+      "principal": "Navigation principale",
+      "menu": "Menu",
+      "contact": "Contact"
+    },
+    "action": "Prendre rendez-vous",
+    "langue": {
+      "libelle": "العربية",
+      "aria": "Lire le site en arabe",
+      "code": "ar"
+    },
+    "close": {
+      "h2": "Prendre rendez-vous avec le cabinet",
+      "ligne": "Du lundi au vendredi, de 9 h à 17 h. Téléphone : 05 22 44 73 51."
+    },
+    "footer": {
+      "lede": "Conseil et représentation en justice, à Casablanca.",
+      "colCabinet": "Le cabinet",
+      "presentation": "Présentation",
+      "methode": "Méthode",
+      "questions": "FAQ",
+      "articles": "Blog",
+      "colDomaines": "Domaines",
+      "colContact": "Contact",
+      "appeler": "Appeler le cabinet",
+      "whatsapp": "Écrire sur WhatsApp",
+      "email": "Envoyer un e-mail",
+      "itineraire": "Itinéraire",
+      "colInfos": "Informations",
+      "mentions": "Mentions légales",
+      "confidentialite": "Politique de confidentialité",
+      "credits": "Plan : © les contributeurs d'OpenStreetMap.",
+      "droits": "Tous droits réservés.",
+      "creditsLien": "Crédits"
+    },
+    "bar": {
+      "whatsapp": "WhatsApp"
+    },
+    "nouvelOnglet": "s'ouvre dans un nouvel onglet",
+    "credits": {
+      "title": "Crédits du plan",
+      "description": "La source du plan des rues autour du cabinet.",
+      "plan": "Plan des rues",
+      "planTexte": "Le plan des rues autour du cabinet est établi à partir des données OpenStreetMap, © les contributeurs d'OpenStreetMap, sous licence ODbL."
+    },
+    "portraitAlt": "Portrait de Maître Abdelkader Fejjar",
+    "prefs": {
+      "titre": "Préférences",
+      "theme": "Thème",
+      "sombre": "Sombre",
+      "clair": "Clair",
+      "systeme": "Auto",
+      "texte": "Taille du texte",
+      "normal": "Normale",
+      "grand": "Grande",
+      "anim": "Animations",
+      "animOui": "Activées",
+      "animNon": "Réduites"
+    },
+    "retourHaut": "Retour en haut",
+    "ouverture": {
+      "ouvert": "Ouvert en ce moment, jusqu'à 17 h",
+      "ferme": "Fermé en ce moment · réouverture {quand} à 9 h",
+      "aujourdhui": "aujourd'hui",
+      "demain": "demain",
+      "lundi": "lundi"
+    },
+    "introuvable": {
+      "titre": "Cette page est introuvable.",
+      "texte": "L'adresse a peut-être changé, ou la page n'existe plus. Vous pouvez revenir à l'accueil, lire les articles du cabinet ou l'appeler directement.",
+      "accueil": "Revenir à l'accueil",
+      "blog": "Lire les articles"
+    }
+  },
+  "home": {
+    "hero": {
+      "h1": "Avocat au Barreau de Casablanca",
+      "lead": "Maître Abdelkader Fejjar reçoit particuliers, commerçants et entreprises au 40, rue Abou Rakrak, à Benjdia. Les échanges se font en français ou en arabe.",
+      "appeler": "Appeler le 05 22 44 73 51",
+      "alt": "Le tribunal de première instance de Casablanca, place Mohammed V"
+    },
+    "domaines": {
+      "h2": "Domaines d'intervention",
+      "lead": "Le cabinet conseille, négocie et représente ses clients en justice.",
+      "alt": "Les bancs en bois d'une salle d'audience du palais de justice de Casablanca",
+      "autre": "Une autre question juridique ? Le cabinet étudie votre demande",
+      "rows": {
+        "droit-du-travail": {
+          "n": "Droit du travail",
+          "l": "Licenciement, rupture du contrat, contrats de travail, règlement intérieur.",
+          "v": "Employeurs et salariés"
+        },
+        "recouvrement": {
+          "n": "Recouvrement de créances",
+          "l": "Mise en demeure, injonction de payer, assignation, exécution forcée.",
+          "v": "Amiable et judiciaire"
+        },
+        "droit-de-la-famille": {
+          "n": "Droit de la famille",
+          "l": "Divorce, garde des enfants, pension alimentaire, successions et partages.",
+          "v": "Particuliers"
+        },
+        "droit-commercial-affaires": {
+          "n": "Droit commercial et des affaires",
+          "l": "Sociétés, contrats commerciaux, litiges entre associés, procédures collectives.",
+          "v": "Entreprises et dirigeants"
+        },
+        "droit-penal": {
+          "n": "Droit pénal",
+          "l": "Garde à vue, défense devant les juridictions, partie civile, voies de recours.",
+          "v": "Prévenus et victimes"
+        },
+        "droit-civil": {
+          "n": "Droit civil",
+          "l": "Inexécution d'un contrat, responsabilité civile, voisinage, actes juridiques.",
+          "v": "Litiges civils"
+        },
+        "droit-immobilier": {
+          "n": "Droit immobilier",
+          "l": "Ventes, baux commerciaux et d'habitation, copropriété, expropriation.",
+          "v": "Transactions et litiges"
+        }
+      }
+    },
+    "methode": {
+      "h2": "Comment le cabinet suit un dossier",
+      "etapes": [
+        {
+          "t": "Le premier entretien",
+          "p": "Vous exposez votre situation au cabinet, au téléphone, sur WhatsApp ou au bureau, et vous posez vos questions. Le cabinet évalue alors la prise en charge du dossier.",
+          "alt": "Un carnet ouvert et un crayon sur une table en bois"
+        },
+        {
+          "t": "L'analyse du dossier",
+          "p": "Le cabinet étudie vos pièces, qu'il s'agisse de contrats, de courriers, de jugements ou d'actes, mesure les enjeux et vous présente une stratégie.",
+          "alt": "Des livres empilés, vus de près"
+        },
+        {
+          "t": "L'action et le suivi",
+          "p": "Négociation, rédaction d'actes ou représentation devant la juridiction compétente, puis suivi jusqu'à l'exécution de la décision.",
+          "alt": "Des feuilles de papier posées les unes sur les autres, vues d'en haut"
+        }
+      ]
+    },
+    "cabinet": {
+      "h2": "Le cabinet de Maître Fejjar",
+      "p1": "Maître Abdelkader Fejjar est avocat au Barreau de Casablanca. Le cabinet reçoit des particuliers, des commerçants et des entreprises.",
+      "p2": "Les échanges avec le client se font en français ou en arabe. Les procédures devant les juridictions marocaines se déroulent en arabe.",
+      "faits": [
+        {
+          "k": "Barreau",
+          "v": "Casablanca"
+        },
+        {
+          "k": "Adresse",
+          "v": "40, rue Abou Rakrak, 2e étage, porte 6, Benjdia"
+        },
+        {
+          "k": "Horaires",
+          "v": "Du lundi au vendredi, de 9 h à 17 h"
+        },
+        {
+          "k": "Langues",
+          "v": "Français et arabe"
+        }
+      ],
+      "lien": "Lire la présentation du cabinet",
+      "alt": "Le boulevard Mohammed V à Casablanca, avec le tramway"
+    },
+    "questions": {
+      "h2": "Questions fréquentes",
+      "lead": "Les réponses aux questions posées avant un premier rendez-vous.",
+      "lien": "Poser votre question au cabinet",
+      "items": [
+        {
+          "q": "Comment se déroule le premier rendez-vous ?",
+          "a": "Vous exposez votre situation et posez vos questions ; le cabinet évalue la prise en charge du dossier. L'entretien a lieu au cabinet, au téléphone ou sur WhatsApp."
+        },
+        {
+          "q": "Le cabinet intervient-il en dehors de Casablanca ?",
+          "a": "Le cabinet intervient devant les juridictions de la région. Selon leur nature, certains dossiers peuvent être suivis à distance."
+        },
+        {
+          "q": "Dans quelle langue les dossiers sont-ils traités ?",
+          "a": "En arabe, langue de travail devant les juridictions marocaines. Les échanges avec le client peuvent se faire en français."
+        },
+        {
+          "q": "Quels documents apporter au premier rendez-vous ?",
+          "a": "Toute pièce liée au dossier : contrats, courriers, jugements, actes. Sans document, un échange oral suffit pour commencer."
+        },
+        {
+          "q": "Combien de temps dure une procédure ?",
+          "a": "Cela dépend de la nature du dossier et de la juridiction saisie. Une estimation vous est donnée après l'analyse de votre situation."
+        }
+      ]
+    },
+    "rdv": {
+      "h2": "Rendez-vous au cabinet",
+      "lead": "Décrivez brièvement votre demande : le cabinet vous recontacte pour fixer la date du premier entretien. Vous pouvez aussi appeler ou écrire sur WhatsApp.",
+      "telephone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "whatsappLien": "Écrire sur WhatsApp",
+      "adresse": "Adresse",
+      "horaires": "Horaires",
+      "itineraire": "Itinéraire",
+      "note": "N'envoyez ni pièce ni information confidentielle par ce formulaire : elles seront examinées lors de l'entretien.",
+      "acces": "Accès au cabinet",
+      "carte": "Plan des rues autour de la rue Abou Rakrak, à Benjdia, Casablanca",
+      "repere": "Le cabinet",
+      "vcard": "Ajouter le cabinet à vos contacts"
     }
   }
 }

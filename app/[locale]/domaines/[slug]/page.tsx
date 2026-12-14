@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { PageHero } from "@/components/sections/PageHero";
-import { FinalCTA } from "@/components/sections/FinalCTA";
-import { Button } from "@/components/ui/Button";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { buildDomaines, type Domaine } from "@/lib/domains";
+import { CABINET } from "@/lib/constants";
+import { lp } from "@/lib/paths";
+import { PageHead } from "@/components/site/PageHead";
+import { FilAriane } from "@/components/site/FilAriane";
+import { Fleche } from "@/components/site/Fleche";
 import frMessages from "@/messages/fr.json";
 
 // Slugs are identical across locales, so any single locale's message file
@@ -56,65 +54,64 @@ export default async function DomainePage({
   if (!domaine) notFound();
 
   const t = await getTranslations("domainePage");
-  const autres = all.filter((d) => d.slug !== slug).slice(0, 3);
+  const tn = await getTranslations("site");
+  const tw = await getTranslations("whatsapp");
+  const autres = all.filter((d) => d.slug !== slug);
+
+  // Le message WhatsApp prérempli nomme le domaine, comme avant.
+  const texte = [tw("message.greeting"), "", `${tw("message.domainLabel")} ${domaine.nom}`].join("\n");
+  const wa = `https://wa.me/${CABINET.whatsappNumber}?text=${encodeURIComponent(texte)}`;
 
   return (
-    <>
-      <PageHero eyebrow={t("eyebrow")} title={domaine.nom} />
+    <div className="page">
+      <FilAriane locale={locale} etapes={[{ cle: "nav.domaines", chemin: "/domaines" }, { nom: domaine.nom, chemin: `/domaines/${slug}` }]} />
+      <div className="wrap">
+        <PageHead
+          titre={domaine.nom}
+          lead={domaine.resume}
+          retour={{ href: lp(locale, "/domaines"), label: tn("nav.domaines") }}
+        />
 
-      <section className="py-24 md:py-32">
-        <Container className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-16">
-          <Reveal>
-            <p className="text-[15px] leading-relaxed text-noir/70">
-              {domaine.description}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/contact" variant="secondary">
-                {t("ctaSecondary")}
-              </Button>
-              <WhatsAppButton domainSlug={slug} />
+        <div className="page-split">
+          <div className="main-col stack-6">
+            <p className="t-lead">{domaine.description}</p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href={lp(locale, "/contact")}>
+                {tn("action")}
+                <Fleche />
+              </a>
+              <a className="btn btn--secondary" href={wa} target="_blank" rel="noopener noreferrer">
+                {tn("footer.whatsapp")}
+                <span className="sr-only"> ({tn("nouvelOnglet")})</span>
+              </a>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="bg-anthracite text-blanc-casse p-8">
-              <h2 className="font-display text-lg text-dore">
-                {t("prestationsTitle")}
-              </h2>
-              <ul className="mt-6 space-y-4">
-                {domaine.prestations.map((p) => (
-                  <li key={p} className="flex items-start gap-3 text-sm text-blanc-casse/75">
-                    <Check size={16} strokeWidth={1.5} className="mt-0.5 text-dore shrink-0" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section className="py-20 border-t border-noir/10">
-        <Container>
-          <h2 className="font-display text-2xl">{t("autresDomainesTitle")}</h2>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {autres.map((d) => (
-              <Link
-                key={d.slug}
-                href={`/domaines/${d.slug}`}
-                className="block border-t border-noir/10 pt-5 hover:text-dore-fonce transition-colors"
-              >
-                <h3 className="font-display text-lg">{d.nom}</h3>
-                <p className="mt-2 text-sm text-noir/55 leading-relaxed">
-                  {d.resume}
-                </p>
-              </Link>
-            ))}
           </div>
-        </Container>
-      </section>
+          <aside className="side-col">
+            <h2 className="side-title">{t("prestationsTitle")}</h2>
+            <ul className="rows rows--spec">
+              {domaine.prestations.map((p) => (
+                <li key={p}>
+                  <span className="rows__name">{p}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
 
-      <FinalCTA />
-    </>
+        <section className="page-block" aria-labelledby="autres-h">
+          <h2 id="autres-h">{t("autresDomainesTitle")}</h2>
+          <ul className="index-list">
+            {autres.map((d) => (
+              <li key={d.slug}>
+                <a href={lp(locale, `/domaines/${d.slug}`)}>
+                  <h3 className="index-list__name">{d.nom}</h3>
+                  <p className="index-list__text">{d.resume}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
   );
 }

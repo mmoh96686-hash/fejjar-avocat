@@ -1,116 +1,159 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
-import { Menu, X, Phone } from "lucide-react";
-import { Link } from "@/i18n/routing";
-import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { useEffect, useState } from "react";
+import clsx from "clsx";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { CABINET, getCabinetName } from "@/lib/constants";
+import { Monogramme } from "@/components/ui/Monogramme";
+import { CABINET } from "@/lib/constants";
 
+/*
+ * En-tête noir, commun à tout le site : le monogramme et le nom, la
+ * navigation, les langues et le téléphone du cabinet en or.
+ */
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const locale = useLocale();
+  const [ouvert, setOuvert] = useState(false);
+  const pathname = usePathname();
   const t = useTranslations("nav");
   const tHeader = useTranslations("header");
+  const tNom = useTranslations("accueil.ouverture");
+
+  const nom = `${tNom("maitre")} ${tNom("nomLigne1")} ${tNom("nomLigne2")}`;
 
   const NAV = [
     { href: "/cabinet", label: t("cabinet") },
-    { href: "/domaines", label: t("domaines") },
+    { href: "/domaines", label: t("domainesCourt") },
     { href: "/blog", label: t("blog") },
     { href: "/faq", label: t("faq") },
     { href: "/contact", label: t("contact") },
   ];
 
+  const estActif = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  useEffect(() => {
+    if (!ouvert) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOuvert(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ouvert]);
+
   return (
-    <header className="sticky top-0 z-50 bg-blanc-casse/95 backdrop-blur-sm border-b border-noir/10">
-      <div className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-3 px-4 py-4 sm:px-6 md:gap-4 md:px-10 md:py-5">
-        <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <Image
-            src="/images/logo.png"
-            alt="Logo — Cabinet d'Avocat Maître Abdelkader Fejjar"
-            width={44}
-            height={44}
-            className="rounded-full shrink-0"
-            priority
-          />
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="font-display text-lg md:text-xl tracking-wide">
-              {getCabinetName(locale)}
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-dore-fonce">
-              {tHeader("tagline")}
+    <header className="sur-noir sticky top-0 z-50 border-b border-trait-noir">
+      <div className="mx-auto flex h-[var(--hauteur-entete)] w-full max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12 xl:px-[4.5rem]">
+        <Link href="/" onClick={() => setOuvert(false)} className="flex min-w-0 items-center gap-4" aria-label={nom}>
+          <Monogramme />
+          {/* Entre 1024 et 1279 px, le menu, les langues et le téléphone occupent toute la largeur : le nom n'y figure pas. */}
+          <span className="capitales hidden truncate sm:inline lg:hidden">{nom}</span>
+          <span className="capitales hidden flex-col leading-snug xl:flex">
+            <span>{tNom("maitre")}</span>
+            <span>
+              {tNom("nomLigne1")} {tNom("nomLigne2")}
             </span>
           </span>
         </Link>
 
-        <nav className="hidden shrink-0 2xl:flex items-center gap-5 2xl:gap-6">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap text-[13px] uppercase tracking-[0.1em] text-noir/80 hover:text-dore-fonce transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label={tHeader("menu")} className="hidden lg:block">
+          <ul className="flex items-center gap-7 min-[90rem]:gap-10">
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={estActif(item.href) ? "page" : undefined}
+                  className="capitales inline-flex min-h-11 items-center whitespace-nowrap"
+                >
+                  <span
+                    className={clsx(
+                      "border-b pb-1 transition-colors",
+                      estActif(item.href) ? "border-or" : "border-transparent hover:border-ivoire"
+                    )}
+                  >
+                    {item.label}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="hidden shrink-0 2xl:flex items-center gap-3 2xl:gap-4">
-          <LanguageSwitcher compact className="text-noir/70" />
+        <div className="hidden items-center gap-6 lg:flex">
+          <LanguageSwitcher compact />
           <a
             href={CABINET.telephoneHref}
-            aria-label={CABINET.telephone}
-            title={CABINET.telephone}
-            className="flex items-center justify-center p-2 text-noir/70 hover:text-dore-fonce transition-colors"
+            aria-label={tHeader("appelerAria", { numero: CABINET.telephone })}
+            className="chiffres inline-flex min-h-11 items-center whitespace-nowrap text-lg tracking-[0.05em] text-or hover:underline"
           >
-            <Phone size={17} strokeWidth={1.5} />
+            <bdi dir="ltr">{CABINET.telephone}</bdi>
           </a>
-          <WhatsAppButton variant="inline" className="shrink-0 px-4 py-2.5" />
-          <Button href="/contact" variant="primary" className="shrink-0">
-            {t("bookAppointment")}
-          </Button>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 2xl:hidden">
-          <LanguageSwitcher compact className="text-noir/70" />
-          <button
-            aria-label={open ? tHeader("closeMenu") : tHeader("openMenu")}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="p-2"
+        <div className="flex items-center gap-1 lg:hidden">
+          <a
+            href={CABINET.telephoneHref}
+            aria-label={tHeader("appelerAria", { numero: CABINET.telephone })}
+            className="inline-flex size-11 items-center justify-center text-or"
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25">
+              <path d="M5 3.5h3.2l1.6 4.4-2.2 1.5a11.5 11.5 0 0 0 7 7l1.5-2.2 4.4 1.6V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5Z" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            aria-label={ouvert ? tHeader("closeMenu") : tHeader("openMenu")}
+            aria-expanded={ouvert}
+            aria-controls="menu-mobile"
+            onClick={() => setOuvert((v) => !v)}
+            className="inline-flex size-11 items-center justify-center"
+          >
+            <span aria-hidden="true" className="relative block h-3 w-6">
+              <span
+                className={clsx(
+                  "absolute inset-x-0 top-0 border-t border-current transition-transform duration-300",
+                  ouvert && "translate-y-[5.5px] rotate-45"
+                )}
+              />
+              <span
+                className={clsx(
+                  "absolute inset-x-0 bottom-0 border-t border-current transition-transform duration-300",
+                  ouvert && "-translate-y-[5.5px] -rotate-45"
+                )}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="2xl:hidden border-t border-noir/10 bg-blanc-casse">
-          <Container className="py-6 flex flex-col gap-5">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="text-sm uppercase tracking-[0.1em] text-noir/85"
+      {ouvert && (
+        <div id="menu-mobile" className="border-t border-trait-noir lg:hidden">
+          <nav aria-label={tHeader("menu")} className="px-5 pb-8 pt-2 sm:px-8">
+            <ul>
+              {NAV.map((item) => (
+                <li key={item.href} className="border-b border-trait-noir">
+                  <Link
+                    href={item.href}
+                    onClick={() => setOuvert(false)}
+                    aria-current={estActif(item.href) ? "page" : undefined}
+                    className={clsx(
+                      "font-display flex min-h-14 items-center text-[1.625rem]",
+                      estActif(item.href) && "text-or"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <LanguageSwitcher />
+              <a
+                href={CABINET.telephoneHref}
+                aria-label={tHeader("appelerAria", { numero: CABINET.telephone })}
+                className="chiffres inline-flex min-h-11 items-center text-lg tracking-[0.05em] text-or"
               >
-                {item.label}
-              </Link>
-            ))}
-            <a href={CABINET.telephoneHref} className="text-sm text-noir/85 whitespace-nowrap">
-              <bdi dir="ltr">{CABINET.telephone}</bdi>
-            </a>
-            <div className="flex flex-wrap gap-3">
-              <WhatsAppButton variant="inline" />
-              <Button href="/contact" variant="primary" className="w-fit">
-                {t("bookAppointment")}
-              </Button>
+                <bdi dir="ltr">{CABINET.telephone}</bdi>
+              </a>
             </div>
-          </Container>
+          </nav>
         </div>
       )}
     </header>

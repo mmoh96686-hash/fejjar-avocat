@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T18:00:00Z",
+  "title": "Design System: Cabinet Maître Abdelkader Fejjar",
+  "extensions": {
+    "colorMeta": {
+      "or": { "role": "primary", "displayName": "Or mat", "canonical": "#c2a165", "tonalRamp": ["oklch(15% 0.03 80)", "oklch(27% 0.05 80)", "oklch(39% 0.07 80)", "oklch(51% 0.08 80)", "oklch(62% 0.08 80)", "oklch(72% 0.08 82)", "oklch(84% 0.06 84)", "oklch(95% 0.02 85)"] },
+      "or-clair": { "role": "primary", "displayName": "Or clair (survol)", "canonical": "#d3b77e", "tonalRamp": ["oklch(15% 0.03 82)", "oklch(27% 0.05 82)", "oklch(39% 0.07 82)", "oklch(51% 0.08 82)", "oklch(63% 0.08 82)", "oklch(77% 0.08 84)", "oklch(86% 0.06 85)", "oklch(95% 0.02 85)"] },
+      "or-sombre": { "role": "primary", "displayName": "Or sombre (sur ivoire)", "canonical": "#7a5e28", "tonalRamp": ["oklch(15% 0.03 78)", "oklch(26% 0.05 78)", "oklch(38% 0.07 78)", "oklch(49% 0.08 78)", "oklch(60% 0.08 78)", "oklch(72% 0.07 80)", "oklch(84% 0.05 80)", "oklch(95% 0.02 80)"] },
+      "noir": { "role": "neutral", "displayName": "Noir d'encre", "canonical": "#0c0c0c", "tonalRamp": ["#0c0c0c", "#151515", "#262626", "#3d3d3d", "#575757", "#737373", "#a3a3a3", "#d9d9d9"] },
+      "panneau": { "role": "neutral", "displayName": "Panneau", "canonical": "#151515", "tonalRamp": ["#0c0c0c", "#151515", "#262626", "#3d3d3d", "#575757", "#737373", "#a3a3a3", "#d9d9d9"] },
+      "ivoire": { "role": "neutral", "displayName": "Ivoire", "canonical": "#f4f2ed", "tonalRamp": ["oklch(15% 0.006 85)", "oklch(27% 0.006 85)", "oklch(39% 0.007 85)", "oklch(51% 0.008 85)", "oklch(63% 0.008 85)", "oklch(75% 0.008 85)", "oklch(86% 0.008 85)", "oklch(96% 0.007 85)"] },
+      "doux": { "role": "neutral", "displayName": "Doux (secondaire sur noir)", "canonical": "#b8b3a8", "tonalRamp": ["oklch(15% 0.01 85)", "oklch(27% 0.01 85)", "oklch(39% 0.012 85)", "oklch(51% 0.012 85)", "oklch(63% 0.013 85)", "oklch(76% 0.014 85)", "oklch(86% 0.01 85)", "oklch(95% 0.006 85)"] },
+      "gris": { "role": "neutral", "displayName": "Gris (secondaire sur ivoire)", "canonical": "#57534b", "tonalRamp": ["oklch(15% 0.008 80)", "oklch(27% 0.01 80)", "oklch(39% 0.012 80)", "oklch(45% 0.013 80)", "oklch(60% 0.012 80)", "oklch(72% 0.01 80)", "oklch(84% 0.008 80)", "oklch(95% 0.005 80)"] },
+      "trait-noir": { "role": "neutral", "displayName": "Trait sur noir", "canonical": "#3a3833", "tonalRamp": ["oklch(15% 0.006 85)", "oklch(25% 0.007 85)", "oklch(34% 0.008 85)", "oklch(45% 0.008 85)", "oklch(58% 0.008 85)", "oklch(70% 0.008 85)", "oklch(83% 0.006 85)", "oklch(95% 0.004 85)"] },
+      "trait-ivoire": { "role": "neutral", "displayName": "Trait sur ivoire", "canonical": "#cbc6bb", "tonalRamp": ["oklch(15% 0.01 85)", "oklch(27% 0.01 85)", "oklch(39% 0.012 85)", "oklch(51% 0.012 85)", "oklch(64% 0.013 85)", "oklch(76% 0.013 85)", "oklch(82% 0.013 85)", "oklch(95% 0.006 85)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Nom (Caslon Display)", "purpose": "Le nom « Maître / Abdelkader Fejjar », une fois, au premier écran ; apparaît en fondu." },
+      "headline": { "displayName": "Titre de section", "purpose": "Titre de chaque section, colonne de gauche." },
+      "title": { "displayName": "Titre courant", "purpose": "Titres d'articles et accroches." },
+      "body": { "displayName": "Texte (Caslon Text)", "purpose": "Texte courant, mesure 34 à 40em." },
+      "label": { "displayName": "Capitales espacées", "purpose": "Navigation, boutons, intitulés, nom dans l'en-tête." },
+      "figure": { "displayName": "Chiffres alignés", "purpose": "Téléphone, horaires, étapes, dates." },
+      "display-ar": { "displayName": "Titres arabes (Amiri)", "purpose": "Nom et titres en arabe ; taille héritée du rôle latin." },
+      "body-ar": { "displayName": "Texte arabe (Noto Naskh Arabic)", "purpose": "Texte courant arabe." },
+      "label-ar": { "displayName": "Intitulé arabe", "purpose": "Remplace les capitales espacées en arabe : Noto Naskh 600 sans espacement." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "apparition", "value": "opacity 0 → 1, 0.9s cubic-bezier(0.16, 1, 0.3, 1), une fois", "purpose": "L'unique moment animé : le nom du premier écran apparaît, sans déplacement." },
+      { "name": "etat", "value": "0.25s ease-out", "purpose": "Survol du bouton or et changements de filet." },
+      { "name": "accordeon", "value": "grid-template-rows 0.3s ease-out", "purpose": "Ouverture des réponses." },
+      { "name": "reduced-motion", "value": "durées ramenées à 0.01ms, délais à 0, défilement non lissé", "purpose": "prefers-reduced-motion : toutes les animations et transitions neutralisées." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "large", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton or",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'action principale, « Appeler le cabinet ». Un seul par contexte.",
+      "html": "<a href=\"#\" class=\"ds-bouton-or\"><span>Appeler le cabinet</span><span class=\"ds-chiffres\">05 00 00 00 00</span></a>",
+      "css": ".ds-bouton-or { display: inline-flex; align-items: center; justify-content: center; gap: 0.875rem; min-height: 3.5rem; padding: 0.75rem 1.75rem; background: var(--or, #c2a165); color: var(--noir, #0c0c0c); border-radius: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 0.25s ease-out; } .ds-bouton-or .ds-chiffres { font-size: 1.0625rem; letter-spacing: 0.06em; text-transform: none; font-variant-numeric: tabular-nums lining-nums; } .ds-bouton-or:hover { background: var(--or-clair, #d3b77e); } .ds-bouton-or:focus-visible { outline: 2px solid var(--or, #c2a165); outline-offset: 3px; }"
+    },
+    {
+      "name": "Lien-trait",
+      "kind": "button",
+      "refersTo": "link-trait",
+      "description": "Action secondaire : capitales espacées soulignées d'un filet d'un pixel qui passe à deux au survol.",
+      "html": "<a href=\"#\" class=\"ds-lien-trait\">Écrire au cabinet</a>",
+      "css": ".ds-lien-trait { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-bottom: 0.125rem; color: var(--noir, #0c0c0c); border-bottom: 1px solid currentColor; text-decoration: none; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; } .ds-lien-trait:hover { border-bottom-width: 2px; padding-bottom: 0; } .ds-lien-trait:focus-visible { outline: 2px solid var(--or-sombre, #7a5e28); outline-offset: 3px; }"
+    },
+    {
+      "name": "En-tête noir",
+      "kind": "nav",
+      "refersTo": "entete",
+      "description": "Bande noire collante : monogramme sans or, nom en capitales, navigation, langue courante et page active soulignées d'or, téléphone en or.",
+      "html": "<header class=\"ds-entete\"><span class=\"ds-mono\">FA</span><nav><a href=\"#\" aria-current=\"page\"><span>Cabinet</span></a><a href=\"#\"><span>Domaines</span></a><a href=\"#\"><span>Contact</span></a></nav><a href=\"#\" class=\"ds-tel\">05 00 00 00 00</a></header>",
+      "css": ".ds-entete { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 5rem; padding: 0 3rem; background: var(--noir, #0c0c0c); color: var(--ivoire, #f4f2ed); border-bottom: 1px solid var(--trait-noir, #3a3833); font-family: 'Libre Caslon Text', Georgia, serif; } .ds-entete nav { display: flex; gap: 1.75rem; } .ds-entete nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; } .ds-entete nav a span { border-bottom: 1px solid transparent; padding-bottom: 0.25rem; transition: border-color 0.25s; } .ds-entete nav a:hover span { border-bottom-color: var(--ivoire, #f4f2ed); } .ds-entete nav a[aria-current] span { border-bottom-color: var(--or, #c2a165); } .ds-entete a:focus-visible { outline: 2px solid var(--or, #c2a165); outline-offset: 3px; } .ds-mono { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--doux, #b8b3a8); color: var(--ivoire, #f4f2ed); font-family: 'Libre Caslon Display', Georgia, serif; font-size: 1.0625rem; letter-spacing: 0.04em; line-height: 1; } .ds-tel { color: var(--or, #c2a165); font-size: 1.125rem; letter-spacing: 0.05em; font-variant-numeric: tabular-nums lining-nums; text-decoration: none; } .ds-tel:hover { text-decoration: underline; }"
+    },
+    {
+      "name": "Nom et filet or",
+      "kind": "custom",
+      "refersTo": "nom",
+      "description": "Le nom en Caslon Display, le court filet or, le titre en français et en arabe ; apparition en fondu.",
+      "html": "<div class=\"ds-nom-bloc\"><h1 class=\"ds-nom\"><span>Maître</span><span>Abdelkader Fejjar</span></h1><span class=\"ds-filet-or\"></span><p class=\"ds-titre\">Avocat au Barreau de Casablanca</p></div>",
+      "css": ".ds-nom-bloc { background: var(--noir, #0c0c0c); color: var(--ivoire, #f4f2ed); padding: 3rem; } .ds-nom { margin: 0; font-family: 'Libre Caslon Display', Georgia, serif; font-weight: 400; font-size: clamp(3.25rem, 7.4vw, 5.75rem); line-height: 1; letter-spacing: -0.01em; animation: ds-apparition 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-nom span { display: block; } .ds-filet-or { display: block; width: 4.5rem; height: 1px; margin-top: 2rem; background: var(--or, #c2a165); } .ds-titre { margin: 1.25rem 0 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 1.5rem; line-height: 1.375; } @keyframes ds-apparition { from { opacity: 0; } to { opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-nom { animation: none; } }"
+    },
+    {
+      "name": "Emplacement du portrait (fiche)",
+      "kind": "custom",
+      "refersTo": "fiche-portrait",
+      "description": "Place du portrait noir et blanc ; en attendant, la fiche du cabinet entre filets sur panneau, sans texte d'attente.",
+      "html": "<aside class=\"ds-fiche\"><h2>Coordonnées</h2><dl><div><dd>Adresse du cabinet<br><span>Étage</span></dd></div><div><dd class=\"ds-chiffres\">Lundi — Vendredi</dd></div><div class=\"ds-fait\"><dt>Langues</dt><dd>Français, arabe</dd></div></dl></aside>",
+      "css": ".ds-fiche { max-width: 22rem; padding: 1.75rem; background: var(--panneau, #151515); border: 1px solid var(--trait-noir, #3a3833); color: var(--ivoire, #f4f2ed); font-family: 'Libre Caslon Text', Georgia, serif; font-size: 1.0625rem; } .ds-fiche h2 { margin: 0; color: var(--doux, #b8b3a8); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; } .ds-fiche dl { margin: 1.25rem 0 0; } .ds-fiche dl > div { border-top: 1px solid var(--trait-noir, #3a3833); padding: 1rem 0; } .ds-fiche dd { margin: 0; line-height: 1.625; } .ds-fiche dd span, .ds-fiche dt { color: var(--doux, #b8b3a8); } .ds-fiche .ds-fait { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; } .ds-fiche .ds-fait dd { text-align: end; } .ds-chiffres { font-variant-numeric: tabular-nums lining-nums; }"
+    },
+    {
+      "name": "Liste d'articles",
+      "kind": "card",
+      "refersTo": "liste-filets",
+      "description": "Remplace la carte : lignes entières entre filets, date en chiffres alignés, domaine en capitales grises, titre souligné au survol.",
+      "html": "<ul class=\"ds-liste\"><li><a href=\"#\"><span class=\"ds-date\">12 nov. 2026</span><span class=\"ds-dom\">Droit du travail</span><span class=\"ds-tit\">Titre de l'article</span></a></li><li><a href=\"#\"><span class=\"ds-date\">3 oct. 2026</span><span class=\"ds-dom\">Famille</span><span class=\"ds-tit\">Titre de l'article</span></a></li></ul>",
+      "css": ".ds-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--noir, #0c0c0c); background: var(--ivoire, #f4f2ed); color: var(--noir, #0c0c0c); font-family: 'Libre Caslon Text', Georgia, serif; } .ds-liste li { border-bottom: 1px solid var(--trait-ivoire, #cbc6bb); } .ds-liste a { display: grid; grid-template-columns: 2fr 3fr 7fr; align-items: baseline; gap: 1.5rem; padding: 2rem 0; color: inherit; text-decoration: none; } .ds-date { color: var(--gris, #57534b); font-variant-numeric: tabular-nums lining-nums; } .ds-dom { color: var(--gris, #57534b); font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; } .ds-tit { font-family: 'Libre Caslon Display', Georgia, serif; font-size: 1.5rem; line-height: 1.3; } .ds-liste a:hover .ds-tit { text-decoration: underline; } .ds-liste a:focus-visible { outline: 2px solid var(--or-sombre, #7a5e28); outline-offset: 3px; }"
+    },
+    {
+      "name": "Accordéon des questions",
+      "kind": "custom",
+      "refersTo": "accordeon",
+      "description": "Questions en Caslon Display entre filets ivoire, plus/moins en deux traits, réponse en gris.",
+      "html": "<div class=\"ds-acc\"><button class=\"ds-q\" aria-expanded=\"true\"><span>Quels sont vos honoraires ?</span><i></i></button><p class=\"ds-r\">Réponse informative.</p><button class=\"ds-q\" aria-expanded=\"false\"><span>Où se trouve le cabinet ?</span><i></i></button></div>",
+      "css": ".ds-acc { border-top: 1px solid var(--trait-ivoire, #cbc6bb); border-bottom: 1px solid var(--trait-ivoire, #cbc6bb); background: var(--ivoire, #f4f2ed); color: var(--noir, #0c0c0c); } .ds-q { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; background: none; border: 0; border-top: 1px solid var(--trait-ivoire, #cbc6bb); color: inherit; text-align: start; cursor: pointer; font-family: 'Libre Caslon Display', Georgia, serif; font-size: 1.3125rem; line-height: 1.375; } .ds-q:first-child { border-top: 0; } .ds-q:hover span { text-decoration: underline; } .ds-q:focus-visible { outline: 2px solid var(--or-sombre, #7a5e28); outline-offset: 3px; } .ds-q i { position: relative; width: 0.875rem; height: 0.875rem; flex: none; } .ds-q i::before, .ds-q i::after { content: ''; position: absolute; background: currentColor; } .ds-q i::before { left: 0; right: 0; top: 50%; height: 1px; } .ds-q i::after { top: 0; bottom: 0; left: 50%; width: 1px; transition: transform 0.3s; } .ds-q[aria-expanded='true'] i::after { transform: scaleY(0); } .ds-r { margin: 0; padding-bottom: 2rem; max-width: 40rem; color: var(--gris, #57534b); font-family: 'Libre Caslon Text', Georgia, serif; line-height: 1.625; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le papier à en-tête de l'étude",
+    "overview": "Le site se présente comme le papier à en-tête d'une étude d'avocat : le nom en grand caractère classique sur fond noir, le titre en français et en arabe, et rien qui ne soit nécessaire. Le prestige vient de l'échelle, du noir et de la retenue, jamais d'un décor ni d'un thème. Le noir domine (en-tête, premier écran, méthode, pied de page) ; l'ivoire porte les sections de lecture ; l'or est une signature rare.\n\nLa densité est celle d'une page imprimée : une grille de douze colonnes, des titres à gauche et le texte à droite, des listes tenues entre filets d'un pixel, des intitulés en capitales espacées. Aucun arrondi, aucune ombre, aucune carte, aucun dégradé, aucun ornement. La hiérarchie vient de la taille du caractère et des filets ; les teintes secondaires sont des couleurs opaques, jamais une transparence.\n\nRejets confirmés par le propriétaire : l'apparence de site généré ou de gabarit, l'ornement et le concept décoratif (la « Façade Art déco » a été refusée le 9 décembre 2026), les grilles de cartes, les ombres, les dégradés et effets métalliques, les icônes décoratives, les éléments flottants (bulle WhatsApp comprise), les animations de décor, les polices Inter, Geist et Space Grotesk.",
+    "keyCharacteristics": [
+      "Trois teintes d'identité, non négociables : noir, ivoire, or.",
+      "Le nom du cabinet en Libre Caslon Display, très grand, une fois par page.",
+      "L'or ne sert qu'à quatre usages : l'action principale, l'état actif, le court filet sous le nom, le téléphone de l'en-tête.",
+      "Filets d'un pixel seulement ; angles vifs ; aucune profondeur simulée.",
+      "Une seule animation : l'apparition du nom à l'ouverture, en fondu, sans déplacement.",
+      "Français et arabe (RTL) conçus ensemble : chaque classe typographique a sa variante arabe."
+    ],
+    "rules": [
+      { "name": "La règle des quatre ors", "body": "L'or ne paraît qu'à quatre endroits : le bouton de l'action principale, l'état actif (filet sous la page ou la langue courante, entrée active du menu mobile), le court filet sous le nom, le téléphone de l'en-tête. Ni le monogramme, ni les chiffres, ni les intitulés, ni les titres, ni les fonds de section.", "section": "colors" },
+      { "name": "La règle des teintes opaques", "body": "Aucun gris par transparence (`/55`, `opacity`, `color-mix` avec `transparent`). Un texte secondaire prend `doux` sur noir ou `gris` sur ivoire.", "section": "colors" },
+      { "name": "La règle de la nuance par fond", "body": "Or sur noir, or sombre sur ivoire, or en aplat sous un texte noir. L'or moyen n'est jamais une couleur de texte sur ivoire.", "section": "colors" },
+      { "name": "La règle de l'arabe sans capitales", "body": "L'arabe n'a ni capitales ni espacement des lettres. Sous `html[lang=\"ar\"]` : le texte passe à 1,125rem / 1,9 ; les capitales deviennent du Noto Naskh 600 à 0,9375rem sans espacement ; les titres passent en Amiri 700, espacement 0, interligne 1,35 (nom), 1,4 (section) ou 1,6 (courant).", "section": "typography" },
+      { "name": "La règle des chiffres alignés", "body": "Téléphone, horaires, étapes et dates portent toujours les chiffres tabulaires et alignés ; numéros et téléphones sont isolés en `bdi dir=\"ltr\"`.", "section": "typography" },
+      { "name": "La règle des chiffres au corps du texte", "body": "Un numéro d'étape se compose dans le titre de l'étape, au même corps, en `doux` ; jamais en grand chiffre décoratif.", "section": "typography" },
+      { "name": "La règle de la page imprimée", "body": "Rien ne flotte : pas d'ombre, pas de bouton ni de bulle fixés au-dessus du contenu. Seul l'en-tête reste collé en haut.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** n'employer que les tokens opaques noir, panneau, ivoire, or, or-clair, or-sombre, doux, gris, trait-noir et trait-ivoire dans tout nouveau composant.",
+      "**Do** réserver l'or aux quatre usages : bouton « Appeler le cabinet », état actif, filet sous le nom, téléphone de l'en-tête.",
+      "**Do** tenir les listes entre filets d'un pixel, chaque cible faisant au moins 2,75rem.",
+      "**Do** donner à chaque classe typographique sa variante `html[lang=\"ar\"]` et isoler téléphones et numéros en `bdi dir=\"ltr\"`.",
+      "**Do** limiter le mouvement à l'apparition du nom (fondu de 0,9 s, sans déplacement) et aux transitions d'état courtes ; tout est neutralisé par `prefers-reduced-motion`.",
+      "**Do** viser WCAG 2.2 AA : cibles d'au moins 44 px pour les liens principaux, focus visible adapté au fond.",
+      "**Do** n'afficher que des faits vérifiés, à visée informative (loi 66-23, art. 45) ; une place vide vaut mieux qu'un chiffre inventé ; ne collecter aucune donnée au-delà du nécessaire (loi 09-08)."
+    ],
+    "donts": [
+      "**Don't** utiliser l'or comme couleur de texte sur ivoire, ni sur le monogramme, les chiffres ou les intitulés.",
+      "**Don't** créer de gris par transparence (`text-noir/55`, `opacity`, `color-mix` avec `transparent`).",
+      "**Don't** employer de carte, d'ombre, de dégradé, d'arrondi, d'icône décorative ni d'ornement.",
+      "**Don't** placer un sur-titre au-dessus d'un titre de section, ni une phrase d'accroche qui répète le titre.",
+      "**Don't** employer Inter, Geist ou Space Grotesk, ni une police système pour les titres.",
+      "**Don't** ajouter d'animation de décor, d'entrée au défilement ou de boucle.",
+      "**Don't** reprendre l'Art déco refusé : frise, porte, pilastres, cadran, stuc, ferronnerie, laiton.",
+      "**Don't** faire flotter un bouton WhatsApp ou un assistant scripté au-dessus du contenu."
+    ]
+  }
+}

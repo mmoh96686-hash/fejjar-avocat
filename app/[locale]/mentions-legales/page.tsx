@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
-import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/sections/PageHero";
 import { CABINET } from "@/lib/constants";
+import { PageHead } from "@/components/site/PageHead";
+import { FilAriane } from "@/components/site/FilAriane";
 
 export async function generateMetadata({
   params,
@@ -29,39 +29,36 @@ export default async function MentionsLegalesPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+
   const t = await getTranslations("mentionsLegales");
 
   return (
-    <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} />
-      <section className="py-20 md:py-28">
-        <Container className="max-w-2xl prose-legal">
+    <div className="page">
+      <FilAriane locale={locale} etapes={[{ cle: "footer.mentions", chemin: "/mentions-legales" }]} />
+      <div className="wrap">
+        <PageHead titre={t("title")} />
+        <div className="prose">
           <h2>{t("editeurTitle")}</h2>
           <p>{t("editeurText")}</p>
           <p>
-            {CABINET.adresse}
+            <span className="latin" lang="fr">{CABINET.adresse}</span>
             <br />
             <bdi dir="ltr">{CABINET.telephone}</bdi>
             <br />
-            {CABINET.email}
+            <bdi dir="ltr">{CABINET.email}</bdi>
           </p>
-
           <h2>{t("directeurTitle")}</h2>
           <p>{t("directeurText")}</p>
-
           <h2>{t("hebergementTitle")}</h2>
           <p>{t("hebergementText")}</p>
-
           <h2>{t("propriteTitle")}</h2>
           <p>{t("proprieteText")}</p>
-
           <h2>{t("responsabiliteTitle")}</h2>
           <p>{t("responsabiliteText")}</p>
-
           <h2>{t("litigesTitle")}</h2>
           <p>{t("litigesText")}</p>
-        </Container>
-      </section>
-    </>
+        </div>
+      </div>
+    </div>
   );
 }

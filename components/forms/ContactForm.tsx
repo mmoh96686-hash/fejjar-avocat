@@ -1,23 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import type { BaseSyntheticEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
-import { Loader2, CheckCircle2 } from "lucide-react";
-import { Link } from "@/i18n/routing";
+import { useLocale, useTranslations } from "next-intl";
 import { buildContactSchema, ContactFormValues } from "@/lib/schema";
 import { buildDomaines } from "@/lib/domains";
+import { lp } from "@/lib/paths";
 
-const inputCls =
-  "w-full bg-transparent border-b border-noir/25 focus:border-dore py-3 text-[15px] outline-none transition-colors placeholder:text-noir/35";
+/** L'horloge, lue seulement dans les gestionnaires d'événements (jamais au rendu). */
+const maintenant = () => Date.now();
 
-const labelCls = "text-[12px] uppercase tracking-[0.12em] text-noir/55";
-
-export function ContactForm() {
+/**
+ * Le formulaire de rendez-vous : il envoie à /api/contact (inchangé).
+ * Mise en forme du système (.form, .field) ; la balise <form> ne porte pas la
+ * classe .form, que system.js prendrait en charge à la place de React.
+ */
+export function ContactForm({ idPrefix = "f" }: { idPrefix?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
+  const locale = useLocale();
   const t = useTranslations("contactForm");
+  const ts = useTranslations("site");
+  const tr = useTranslations("home.rdv");
   const td = useTranslations("domains");
   const domaines = buildDomaines(
     td.raw("order") as string[],
@@ -33,13 +39,20 @@ export function ContactForm() {
     resolver: zodResolver(buildContactSchema((key) => t(`errors.${key}`))),
   });
 
-  async function onSubmit(values: ContactFormValues) {
+  async function onSubmit(values: ContactFormValues, e?: BaseSyntheticEvent) {
+    // le moment de la première saisie, gardé sur le formulaire : l'anti-robots mesure le temps de remplissage
+    const debut = Number((e?.target as HTMLFormElement | undefined)?.dataset.debut);
     setStatus("loading");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          langue: locale,
+          // sans mesure possible (aucun champ touché), le serveur ne juge pas sur le temps
+          delai: debut ? Math.max(0, Math.round(maintenant() - debut)) : undefined,
+        }),
       });
       if (!res.ok) throw new Error("Échec de l'envoi");
       setStatus("success");
@@ -51,101 +64,112 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-start gap-3 border border-dore/40 p-8">
-        <CheckCircle2 className="text-dore-fonce" size={28} strokeWidth={1.5} />
-        <h3 className="font-display text-xl">{t("successTitle")}</h3>
-        <p className="text-sm text-noir/60">{t("successText")}</p>
+      <div className="form-done" role="status">
+        <h3>{t("successTitle")}</h3>
+        <p>{t("successText")}</p>
       </div>
     );
   }
 
+  const id = (name: string) => `${idPrefix}-${name}`;
+  const champ = (name: keyof ContactFormValues) => ({
+    id: id(name),
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? id(`${name}-err`) : undefined,
+  });
+  const erreur = (name: keyof ContactFormValues) =>
+    errors[name] ? (
+      <p className="field__error" id={id(`${name}-err`)}>
+        {errors[name]?.message as string}
+      </p>
+    ) : null;
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-7" noValidate>
-      {/* Honeypot anti-spam : champ invisible pour les visiteurs humains,
-          souvent rempli automatiquement par les robots. */}
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="societe">Société</label>
-        <input
-          id="societe"
-          tabIndex={-1}
-          autoComplete="off"
-          {...register("societe")}
-        />
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      onFocus={(e) => {
+        if (!e.currentTarget.dataset.debut) e.currentTarget.dataset.debut = String(maintenant());
+      }}
+      noValidate
+      aria-label={ts("action")}
+    >
+      {/* Champ piège anti-robots : invisible pour les visiteurs. */}
+      <div hidden aria-hidden="true">
+        <label htmlFor={id("societe")}>Société</label>
+        <input id={id("societe")} tabIndex={-1} autoComplete="off" {...register("societe")} />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-        <div>
-          <label htmlFor="nom" className={labelCls}>{t("nom")}</label>
-          <input id="nom" className={inputCls} {...register("nom")} />
-          {errors.nom && <p className="mt-1 text-xs text-red-700">{errors.nom.message}</p>}
+      <div className="form">
+        <div className="field">
+          <label htmlFor={id("nom")}>{t("nom")}</label>
+          <input type="text" autoComplete="name" maxLength={100} {...champ("nom")} {...register("nom")} />
+          {erreur("nom")}
         </div>
-        <div>
-          <label htmlFor="telephone" className={labelCls}>{t("telephone")}</label>
-          <input id="telephone" className={inputCls} {...register("telephone")} />
-          {errors.telephone && <p className="mt-1 text-xs text-red-700">{errors.telephone.message}</p>}
+        <div className="field">
+          <label htmlFor={id("telephone")}>{t("telephone")}</label>
+          <input type="tel" inputMode="tel" autoComplete="tel" dir="ltr" {...champ("telephone")} {...register("telephone")} />
+          {erreur("telephone")}
         </div>
+        <div className="field">
+          <label htmlFor={id("email")}>
+            {t("email")} <span className="field__optionnel">{t("facultatif")}</span>
+          </label>
+          <input type="email" inputMode="email" autoComplete="email" dir="ltr" {...champ("email")} {...register("email")} />
+          {erreur("email")}
+        </div>
+        <div className="field">
+          <label htmlFor={id("domaine")}>{t("domaine")}</label>
+          <select defaultValue="" {...champ("domaine")} {...register("domaine")}>
+            <option value="" disabled>
+              {t("domaineSelect")}
+            </option>
+            {domaines.map((d) => (
+              <option key={d.slug} value={d.nom}>
+                {d.nom}
+              </option>
+            ))}
+          </select>
+          {erreur("domaine")}
+        </div>
+        <div className="field field--full">
+          <label htmlFor={id("objet")}>
+            {t("objet")} <span className="field__optionnel">{t("facultatif")}</span>
+          </label>
+          <input type="text" autoComplete="off" maxLength={150} {...champ("objet")} {...register("objet")} />
+          {erreur("objet")}
+        </div>
+        <div className="field field--full">
+          <label htmlFor={id("message")}>{t("message")}</label>
+          <span className="field__hint" id={id("message-hint")}>
+            {tr("note")}
+          </span>
+          <textarea
+            rows={4}
+            maxLength={5000}
+            {...champ("message")}
+            aria-describedby={[id("message-hint"), errors.message ? id("message-err") : null].filter(Boolean).join(" ")}
+            {...register("message")}
+          />
+          {erreur("message")}
+        </div>
+        <div className="field field--full">
+          <label className="consent" htmlFor={id("consentement")}>
+            <input type="checkbox" {...champ("consentement")} {...register("consentement")} />
+            <span>
+              {t("consent")} <a href={lp(locale, "/politique-confidentialite")}>{t("consentLink")}</a>.
+            </span>
+          </label>
+          {erreur("consentement")}
+        </div>
+        <div className="btn-row">
+          <button className="btn btn--primary" type="submit" disabled={status === "loading"}>
+            {status === "loading" ? t("sending") : ts("action")}
+          </button>
+        </div>
+        <p className="form__status" role="status">
+          {status === "error" ? t("errorText") : ""}
+        </p>
       </div>
-
-      <div>
-        <label htmlFor="email" className={labelCls}>{t("email")}</label>
-        <input id="email" type="email" className={inputCls} {...register("email")} />
-        {errors.email && <p className="mt-1 text-xs text-red-700">{errors.email.message}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="objet" className={labelCls}>{t("objet")}</label>
-        <input id="objet" className={inputCls} placeholder={t("objetPlaceholder")} {...register("objet")} />
-        {errors.objet && <p className="mt-1 text-xs text-red-700">{errors.objet.message}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="domaine" className={labelCls}>{t("domaine")}</label>
-        <select id="domaine" className={inputCls} defaultValue="" {...register("domaine")}>
-          <option value="" disabled>{t("domaineSelect")}</option>
-          {domaines.map((d) => (
-            <option key={d.slug} value={d.nom}>{d.nom}</option>
-          ))}
-        </select>
-        {errors.domaine && <p className="mt-1 text-xs text-red-700">{errors.domaine.message}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="message" className={labelCls}>{t("message")}</label>
-        <textarea id="message" rows={5} className={inputCls} {...register("message")} />
-        {errors.message && <p className="mt-1 text-xs text-red-700">{errors.message.message}</p>}
-      </div>
-
-      <div className="flex items-start gap-3">
-        <input
-          id="consentement"
-          type="checkbox"
-          className="mt-1 accent-[#B08D45]"
-          {...register("consentement")}
-        />
-        <label htmlFor="consentement" className="text-xs text-noir/55 leading-relaxed">
-          {t("consent")}{" "}
-          <Link href="/politique-confidentialite" className="underline hover:text-dore-fonce">
-            {t("consentLink")}
-          </Link>
-          .
-        </label>
-      </div>
-      {errors.consentement && (
-        <p className="text-xs text-red-700 -mt-4">{errors.consentement.message}</p>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="inline-flex items-center gap-2 bg-noir text-blanc-casse px-8 py-4 text-[13px] uppercase tracking-[0.12em] hover:bg-dore hover:text-noir transition-colors disabled:opacity-60"
-      >
-        {status === "loading" && <Loader2 className="animate-spin" size={16} />}
-        {status === "loading" ? t("sending") : t("submit")}
-      </button>
-
-      {status === "error" && (
-        <p className="text-sm text-red-700">{t("errorText")}</p>
-      )}
     </form>
   );
 }

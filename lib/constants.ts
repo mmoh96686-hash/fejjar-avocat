@@ -13,6 +13,9 @@ export const CABINET = {
   // Requête de recherche Google Maps (adresse sans étage ni numéro de bureau,
   // pour un géocodage fiable).
   mapsQuery: "40 Rue Abou Rakrak Benjdia Casablanca",
+  // Même adresse, découpée pour l'affichage (l'étage et la porte sont
+  // traduits dans messages/*.json, clé common.etage).
+  adresseLignes: ["40, Rue Abou Rakrak, Benjdia", "Casablanca"],
   telephone: "05 22 44 73 51",
   telephoneHref: "tel:+212522447351",
   // Numéro WhatsApp officiel du cabinet, au format international sans "+".
@@ -32,3 +35,6 @@ export const CABINET = {
 export function getCabinetName(locale: string): string {
   return locale === "ar" ? CABINET.nomAr : CABINET.nom;
 }
+
+/** Lien Google Maps vers le cabinet (ouvre un nouvel onglet, aucune intégration). */
+export const ITINERAIRE_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CABINET.mapsQuery)}`;
