@@ -41,7 +41,17 @@ export async function Hero() {
               </dl>
             )}
             <div className="hero__text">
-              <h1 id="hero-h">{t("h1")}</h1>
+              {/* la plaque du cabinet : le nom en grand, le nom dans l'autre écriture dessous, puis la qualité
+                  (relecture « conseil » du 14/12/2026 : le seul élément qu'aucun modèle ne peut reprendre) */}
+              <h1 id="hero-h" className="plaque">
+                <span className="plaque__nom">{locale === "ar" ? CABINET.nomAr : CABINET.nom}</span>{" "}
+                {locale === "ar" ? (
+                  <span className="plaque__autre latin" lang="fr" dir="ltr">{CABINET.nom}</span>
+                ) : (
+                  <span className="plaque__autre" lang="ar" dir="rtl">{CABINET.nomAr}</span>
+                )}{" "}
+                <span className="plaque__qualite">{t("h1")}</span>
+              </h1>
               <p className="hero__lead">{t("lead")}</p>
               <div className="btn-row">
                 <a className="btn btn--primary" href="#rendez-vous">

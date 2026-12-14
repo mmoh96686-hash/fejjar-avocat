@@ -33,7 +33,7 @@ typography:
     fontFamily: "IBM Plex Sans Arabic, Libre Franklin, sans-serif"
     letterSpacing: "0"
 rounded:
-  vitre: "16px"
+  vitre: "12px"
   aucun: "0"
 components:
   button-primary-sombre:
@@ -107,9 +107,10 @@ règles ci-dessous (un seul rayon, l'or sur l'action, pas de cadre vide, pas de 
 ## Matières
 
 ### La poussière d'or
-- Pleine (`--poussiere-doree`, deux motifs SVG superposés) dans le héros et le bas de page.
-- Clairsemée (`--poussiere-legere`, le seul motif de 380 px) sur le reste de la page, pour ne pas
-  semer de points dans le texte.
+- Pleine (`--poussiere-doree`) dans le héros seulement.
+- Fine (`--poussiere-fine`, deux motifs de 347 et 523 px superposés : la répétition ne se voit pas)
+  dans le bas de page et dans les marges des autres pages. **Jamais derrière la colonne de texte** :
+  un voile de la couleur du fond couvre les 1 280 px centraux ; sur téléphone, il couvre tout.
 
 ### Le verre
 - Réservé à **trois surfaces** : le panneau du héros (`.verre-panneau`), la barre du haut (`.nav`),
@@ -120,24 +121,35 @@ règles ci-dessous (un seul rayon, l'or sur l'action, pas de cadre vide, pas de 
 
 ## Formes
 
-- **Un seul rayon : 16 px** (`--rayon`), pour les vitres et l'emplacement du portrait.
-- Tout le reste est à angles vifs : boutons, listes, champs, onglets.
+- **Un seul rayon : 12 px** (`--rayon`), pour tout ce qui est arrondi : vitres, portrait, boutons,
+  champs, plan, panneau des préférences (`--r-sm`, `--r-md`, `--r-lg` et `--r-btn` en dérivent).
+  Seuls les points et le bouton « haut de page » sont ronds ; un élément imbriqué prend
+  `--rayon` moins sa marge intérieure.
+- Les listes et les onglets sont à angles vifs.
 - Pas de pastilles : les filtres du blog sont des onglets soulignés, comme la navigation.
 - Les filets font 1 px ; une liste majeure s'ouvre sur un filet plus marqué (`--line-strong`).
 
 ## Mise en page
 
-- **Héros :** le titre, la phrase d'introduction et deux actions (« Prendre rendez-vous »,
+- **Héros : la plaque du cabinet.** Le titre est le nom, comme une plaque ou un papier à en-tête :
+  « Maître Abdelkader Fejjar » en grand, « الأستاذ عبد القادر فجار » dessous (l'ordre s'inverse sur
+  /ar), puis la qualité « Avocat au Barreau de Casablanca » en petites capitales sous un filet doré.
+  Ensuite une phrase d'introduction et deux actions (« Prendre rendez-vous »,
   « Appeler »). À côté, l'emplacement du portrait. **Tant que la photo n'est pas déposée**
   (`public/assets/img/portrait-maitre.webp`), il porte les faits du cabinet (Barreau, adresse,
-  horaires, langues) en liste entre filets, jamais un cadre vide ; sur téléphone, ces faits passent
-  sous les actions. Le dépôt de la photo suffit à la faire apparaître (`lib/portrait.ts`), et les
-  faits redescendent alors dans la section « Le cabinet ».
-- **Accueil :** domaines en liste ouverte (nom en serif, matières concrètes, public à droite), méthode
-  en trois étapes le long d'un filet, le cabinet, les questions, le rendez-vous (formulaire en verre,
-  plan stylisé).
-- **Une seule méthode** sur tout le site : les trois étapes de l'accueil (`home.methode`), reprises
-  telles quelles sur la page Cabinet.
+  horaires, langues ; le Barreau est déjà dans la plaque) en liste entre filets, jamais un cadre
+  vide ; sur téléphone, ces faits passent sous les actions. Le dépôt de la photo suffit à la faire
+  apparaître (`lib/portrait.ts`) ; les faits restent alors sur /contact.
+- **Accueil :** les domaines en grande liste numérotée (01 à 07, nom en serif, matières concrètes,
+  public à droite, masqué sur téléphone), la méthode en frise de trois étapes sous son titre sur
+  grand écran (verticale sur téléphone), les questions, le rendez-vous (formulaire en verre, plan
+  stylisé). Pas de section « Le cabinet » : elle répétait l'introduction.
+- **Rien deux fois.** La méthode n'existe que sur l'accueil (la page Cabinet y renvoie) ; les faits
+  n'apparaissent que dans l'introduction et sur /contact, avec un seul style d'intitulé (petites
+  capitales espacées). La page Cabinet est une colonne de lecture, sans grille de « valeurs » ; elle
+  accueillera le parcours du Maître.
+- **Demande finale (bas de page) :** le titre et la ligne horaires-téléphone d'un côté, un bouton à sa
+  taille de l'autre, jamais étiré sur la largeur.
 - **Bas de page :** la demande de rendez-vous finale est masquée sur les pages qui ont déjà un
   formulaire (accueil, contact).
 

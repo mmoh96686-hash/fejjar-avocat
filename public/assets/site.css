@@ -544,3 +544,72 @@ html[data-theme="light"] .retour-haut { box-shadow: 0 10px 24px -14px rgb(70 52 
 /* clair : lor foncé natteint pas 4,5:1 en petit texte ; la phrase en encre, le point en or */
 html[data-theme="light"] .etat-ouverture[data-etat="ouvert"] { color: var(--ink); }
 html[data-theme="light"] .etat-ouverture[data-etat="ouvert"] .etat-ouverture__point { background: var(--accent); }
+
+/* ---------------------------------------------------------------- deuxième relecture « conseil » du 14/12/2026
+   Ce qui restait « modèle » : un titre générique, des répétitions, une grille de valeurs, une poussière
+   au motif visible et posée sur le texte, sept rayons d'angle, un bouton étiré sur toute la largeur. */
+/* la poussière : plus fine, deux motifs de tailles premières superposés (la répétition ne se voit plus) ;
+   pleine dans le héros seulement ; ailleurs, dans les marges, jamais derrière la colonne de texte */
+:root { --poussiere-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='347' height='347'%3E%3Cg fill='%23d2ae62'%3E%3Ccircle cx='3.8' cy='345.1' r='0.69' fill-opacity='0.56'/%3E%3Ccircle cx='115.5' cy='211.1' r='0.73' fill-opacity='0.72'/%3E%3Ccircle cx='182.2' cy='227.5' r='0.62' fill-opacity='0.53'/%3E%3Ccircle cx='341.8' cy='307.1' r='0.77' fill-opacity='0.75'/%3E%3Ccircle cx='1.8' cy='307.2' r='0.57' fill-opacity='0.56'/%3E%3Ccircle cx='112.8' cy='33.5' r='0.87' fill-opacity='0.60'/%3E%3Ccircle cx='166.6' cy='26.8' r='0.52' fill-opacity='0.61'/%3E%3Ccircle cx='77.4' cy='167.8' r='0.59' fill-opacity='0.65'/%3E%3Ccircle cx='37.7' cy='39.8' r='0.87' fill-opacity='0.40'/%3E%3Ccircle cx='191.2' cy='195.9' r='0.65' fill-opacity='0.59'/%3E%3Ccircle cx='108.6' cy='113.2' r='0.88' fill-opacity='0.45'/%3E%3Ccircle cx='85.8' cy='269.9' r='0.56' fill-opacity='0.74'/%3E%3Ccircle cx='212.3' cy='29.7' r='0.87' fill-opacity='0.56'/%3E%3Ccircle cx='73.9' cy='249.2' r='0.50' fill-opacity='0.53'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='523' height='523'%3E%3Cg fill='%23d2ae62'%3E%3Ccircle cx='489.3' cy='149.6' r='0.78' fill-opacity='0.61'/%3E%3Ccircle cx='93.9' cy='206.8' r='0.52' fill-opacity='0.40'/%3E%3Ccircle cx='58.5' cy='252.6' r='0.65' fill-opacity='0.47'/%3E%3Ccircle cx='72.5' cy='147.1' r='0.95' fill-opacity='0.42'/%3E%3Ccircle cx='415.1' cy='72.1' r='0.53' fill-opacity='0.64'/%3E%3Ccircle cx='285.4' cy='428.2' r='0.85' fill-opacity='0.38'/%3E%3Ccircle cx='279.1' cy='139.5' r='0.70' fill-opacity='0.54'/%3E%3Ccircle cx='366.9' cy='91.2' r='0.51' fill-opacity='0.64'/%3E%3Ccircle cx='122.1' cy='230.7' r='0.83' fill-opacity='0.41'/%3E%3Ccircle cx='175.5' cy='402.2' r='0.88' fill-opacity='0.44'/%3E%3Ccircle cx='356.8' cy='468.6' r='0.87' fill-opacity='0.50'/%3E%3Ccircle cx='391.1' cy='332.2' r='0.55' fill-opacity='0.41'/%3E%3Ccircle cx='188.3' cy='167.3' r='0.77' fill-opacity='0.65'/%3E%3Ccircle cx='372.4' cy='445.0' r='0.90' fill-opacity='0.38'/%3E%3Ccircle cx='95.0' cy='263.0' r='0.74' fill-opacity='0.61'/%3E%3Ccircle cx='476.6' cy='434.4' r='0.77' fill-opacity='0.52'/%3E%3Ccircle cx='345.4' cy='140.0' r='0.61' fill-opacity='0.67'/%3E%3Ccircle cx='1.6' cy='358.2' r='0.58' fill-opacity='0.44'/%3E%3Ccircle cx='411.5' cy='0.5' r='0.59' fill-opacity='0.35'/%3E%3Ccircle cx='300.1' cy='221.5' r='0.74' fill-opacity='0.45'/%3E%3Ccircle cx='331.5' cy='319.9' r='0.63' fill-opacity='0.61'/%3E%3Ccircle cx='216.3' cy='495.8' r='0.68' fill-opacity='0.54'/%3E%3C/g%3E%3C/svg%3E"); }
+html[data-theme="light"] { --poussiere-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='347' height='347'%3E%3Cg fill='%23a07c34'%3E%3Ccircle cx='3.8' cy='345.1' r='0.69' fill-opacity='0.56'/%3E%3Ccircle cx='115.5' cy='211.1' r='0.73' fill-opacity='0.72'/%3E%3Ccircle cx='182.2' cy='227.5' r='0.62' fill-opacity='0.53'/%3E%3Ccircle cx='341.8' cy='307.1' r='0.77' fill-opacity='0.75'/%3E%3Ccircle cx='1.8' cy='307.2' r='0.57' fill-opacity='0.56'/%3E%3Ccircle cx='112.8' cy='33.5' r='0.87' fill-opacity='0.60'/%3E%3Ccircle cx='166.6' cy='26.8' r='0.52' fill-opacity='0.61'/%3E%3Ccircle cx='77.4' cy='167.8' r='0.59' fill-opacity='0.65'/%3E%3Ccircle cx='37.7' cy='39.8' r='0.87' fill-opacity='0.40'/%3E%3Ccircle cx='191.2' cy='195.9' r='0.65' fill-opacity='0.59'/%3E%3Ccircle cx='108.6' cy='113.2' r='0.88' fill-opacity='0.45'/%3E%3Ccircle cx='85.8' cy='269.9' r='0.56' fill-opacity='0.74'/%3E%3Ccircle cx='212.3' cy='29.7' r='0.87' fill-opacity='0.56'/%3E%3Ccircle cx='73.9' cy='249.2' r='0.50' fill-opacity='0.53'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='523' height='523'%3E%3Cg fill='%23a07c34'%3E%3Ccircle cx='489.3' cy='149.6' r='0.78' fill-opacity='0.61'/%3E%3Ccircle cx='93.9' cy='206.8' r='0.52' fill-opacity='0.40'/%3E%3Ccircle cx='58.5' cy='252.6' r='0.65' fill-opacity='0.47'/%3E%3Ccircle cx='72.5' cy='147.1' r='0.95' fill-opacity='0.42'/%3E%3Ccircle cx='415.1' cy='72.1' r='0.53' fill-opacity='0.64'/%3E%3Ccircle cx='285.4' cy='428.2' r='0.85' fill-opacity='0.38'/%3E%3Ccircle cx='279.1' cy='139.5' r='0.70' fill-opacity='0.54'/%3E%3Ccircle cx='366.9' cy='91.2' r='0.51' fill-opacity='0.64'/%3E%3Ccircle cx='122.1' cy='230.7' r='0.83' fill-opacity='0.41'/%3E%3Ccircle cx='175.5' cy='402.2' r='0.88' fill-opacity='0.44'/%3E%3Ccircle cx='356.8' cy='468.6' r='0.87' fill-opacity='0.50'/%3E%3Ccircle cx='391.1' cy='332.2' r='0.55' fill-opacity='0.41'/%3E%3Ccircle cx='188.3' cy='167.3' r='0.77' fill-opacity='0.65'/%3E%3Ccircle cx='372.4' cy='445.0' r='0.90' fill-opacity='0.38'/%3E%3Ccircle cx='95.0' cy='263.0' r='0.74' fill-opacity='0.61'/%3E%3Ccircle cx='476.6' cy='434.4' r='0.77' fill-opacity='0.52'/%3E%3Ccircle cx='345.4' cy='140.0' r='0.61' fill-opacity='0.67'/%3E%3Ccircle cx='1.6' cy='358.2' r='0.58' fill-opacity='0.44'/%3E%3Ccircle cx='411.5' cy='0.5' r='0.59' fill-opacity='0.35'/%3E%3Ccircle cx='300.1' cy='221.5' r='0.74' fill-opacity='0.45'/%3E%3Ccircle cx='331.5' cy='319.9' r='0.63' fill-opacity='0.61'/%3E%3Ccircle cx='216.3' cy='495.8' r='0.68' fill-opacity='0.54'/%3E%3C/g%3E%3C/svg%3E"); }
+body {
+  --colonne: 1280px;
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - var(--colonne) / 2 - 120px), var(--noir-casse) calc(50% - var(--colonne) / 2), var(--noir-casse) calc(50% + var(--colonne) / 2), transparent calc(50% + var(--colonne) / 2 + 120px)),
+    var(--poussiere-fine);
+}
+.footer--dark, html[data-theme="light"] .footer--dark { background-image: var(--poussiere-fine); }
+
+/* un seul rayon sur tout le site : vitres, boutons, champs, plan, cartes (les points restent ronds) */
+:root { --rayon: 12px; }
+html[data-radius], :root { --r-sm: var(--rayon); --r-md: var(--rayon); --r-lg: var(--rayon); --r-btn: var(--rayon); }
+.prefs__panneau, .prefs__choix { border-radius: var(--rayon); }
+.prefs__choix label { border-radius: calc(var(--rayon) - 4px); }
+
+/* la plaque du cabinet : le nom, le nom dans l'autre écriture, la qualité sous un filet */
+.hero--verre h1.plaque { display: grid; justify-items: start; max-width: none; margin: 0; font-size: inherit; }
+.plaque__nom { font: var(--display-weight) clamp(42px, 3.6vw + 18px, 80px)/1.04 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 17ch; }
+.plaque__autre { margin-top: .4em; font: 400 clamp(26px, 1.4vw + 18px, 40px)/1.35 "Noto Naskh Arabic", "Source Serif 4", serif; letter-spacing: 0; color: var(--ink); opacity: .82; }
+html[dir="rtl"] .plaque__autre { font-family: "Source Serif 4", Georgia, serif; letter-spacing: -0.01em !important; line-height: 1.2; }
+.plaque__qualite {
+  margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--accent);
+  font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+html[dir="rtl"] .plaque__qualite { letter-spacing: 0; text-transform: none; font-size: var(--t-small); }
+.hero--verre .hero__lead { margin-top: var(--s-5); }
+.hero--verre .hero__text:has(.plaque) { max-width: 760px; }
+
+/* les intitulés des faits : un seul style (accueil et /contact) */
+.contact-list dt { font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+html[dir="rtl"] .contact-list dt { letter-spacing: 0; text-transform: none; font-size: var(--t-small); }
+
+/* la dernière demande : le titre et la ligne d'un côté, un bouton à sa taille de l'autre */
+.closing__cta.close--type { flex-direction: row; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5) var(--gutter); }
+.closing__cta.close--type > .btn { flex: none; align-self: auto; width: auto; }
+.closing__cta h2 { font-size: var(--t-h2); max-width: none; }
+
+/* la page Cabinet : une colonne de lecture */
+.lecture { max-width: 68ch; }
+.lecture > .h-section:not(:first-child) { margin-top: var(--s-8); }
+
+/* les domaines : une grande liste numérotée */
+.domaines-liste > .rows { counter-reset: dom; }
+.domaines-liste > .rows > li { counter-increment: dom; position: relative; padding-inline-start: clamp(3rem, 4vw + 1rem, 5.5rem); }
+.domaines-liste > .rows > li::before {
+  content: counter(dom, decimal-leading-zero); position: absolute; inset-inline-start: 0; top: var(--s-5);
+  font: var(--display-weight) clamp(21px, 1.1vw + 15px, 27px)/1.25 var(--font-display); color: var(--muted); font-variant-numeric: lining-nums tabular-nums;
+}
+#domaines .domaines-liste > .rows > li:first-child::before { top: 0; }
+#domaines .rows__name { font-size: clamp(24px, 1.6vw + 14px, 38px); line-height: 1.15; }
+
+/* la méthode : sur grand écran, une frise de trois étapes sous le titre */
+@media (min-width: 1024px) {
+  main > #methode > .wrap.methode-grille { display: block; }
+  .methode-grille > .section-head { position: static; margin-bottom: var(--s-8); }
+  #methode .fil-etapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  #methode .fil-etapes::before { inset-block: 24px auto; inset-inline: 0; width: auto; height: 1px; }
+  #methode .fil-etapes > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); padding-bottom: 0; }
+  #methode .fil-etapes__num { justify-self: start; width: auto; padding-inline-end: var(--s-4); place-items: center start; }
+}
+/* téléphone : le nom du domaine prend toute la largeur ; le public visé (colonne de droite) se lit sur la page du domaine */
+@media (max-width: 639px) { #domaines .rows__value { display: none; } #domaines .rows__name { font-size: 25px; } }

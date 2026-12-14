@@ -3,7 +3,6 @@ import type { Locale } from "@/i18n/routing";
 import { Hero } from "@/components/accueil/Hero";
 import { Domaines } from "@/components/accueil/Domaines";
 import { Methode } from "@/components/accueil/Methode";
-import { Cabinet } from "@/components/accueil/Cabinet";
 import { Questions } from "@/components/accueil/Questions";
 import { RendezVous } from "@/components/accueil/RendezVous";
 
@@ -26,7 +25,6 @@ export default async function HomePage({
       <Hero />
       <Domaines />
       <Methode />
-      <Cabinet />
       <Questions />
       <RendezVous />
     </>

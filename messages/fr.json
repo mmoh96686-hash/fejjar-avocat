@@ -231,23 +231,9 @@
     "p3": "Le cabinet intervient pour des particuliers, notamment en matière familiale ou pénale, ainsi que pour des entrepreneurs et des sociétés.",
     "valeursEyebrow": "Valeurs",
     "valeursTitle": "Ce que le client peut attendre",
-    "valeurs": [
-      {
-        "t": "Secret professionnel",
-        "d": "Les informations confiées au cabinet sont couvertes par le secret professionnel."
-      },
-      {
-        "t": "Langues",
-        "d": "Les échanges se font en français ou en arabe ; les procédures devant les juridictions marocaines se déroulent en arabe."
-      },
-      {
-        "t": "Explications",
-        "d": "Les options et leurs conséquences sont expliquées en termes simples."
-      },
-      {
-        "t": "Information",
-        "d": "Le client est informé de l'avancement de son dossier à chaque étape de la procédure."
-      }
+    "valeursTexte": [
+      "Les informations confiées au cabinet sont couvertes par le secret professionnel. Les échanges se font en français ou en arabe ; les procédures devant les juridictions marocaines se déroulent en arabe.",
+      "Les options et leurs conséquences sont expliquées en termes simples, et le client est informé de l'avancement de son dossier à chaque étape de la procédure."
     ]
   },
   "domainesPage": {
@@ -333,7 +319,7 @@
       },
       "droit-de-la-famille": {
         "nom": "Droit de la famille",
-        "resume": "Accompagnement des particuliers dans les procédures familiales, avec discrétion et fermeté.",
+        "resume": "Accompagnement des particuliers dans les procédures familiales : divorce, garde des enfants, pension alimentaire, successions.",
         "description": "Le cabinet accompagne ses clients dans l'ensemble des procédures relevant du droit de la famille : divorce (par consentement mutuel ou contentieux), garde des enfants, pension alimentaire, filiation et succession. Une attention particulière est portée à la dimension humaine de ces dossiers, traités avec la confidentialité qu'ils exigent.",
         "prestations": [
           "Divorce, par consentement mutuel ou contentieux",
@@ -344,7 +330,7 @@
       },
       "droit-commercial-affaires": {
         "nom": "Droit commercial et droit des affaires",
-        "resume": "Prise en charge des dossiers d'entreprises et accompagnement des dirigeants dans leurs décisions stratégiques.",
+        "resume": "Dossiers d'entreprises : sociétés, contrats commerciaux, litiges entre associés, procédures collectives.",
         "description": "Le cabinet accompagne dirigeants, sociétés et investisseurs dans la prise en charge de l'ensemble de leurs dossiers relevant du droit commercial et du droit des affaires : constitution de société, contrats commerciaux, contentieux entre associés, recouvrement de créances commerciales.",
         "prestations": [
           "Constitution et restructuration de sociétés",
@@ -482,7 +468,7 @@
   "home": {
     "hero": {
       "h1": "Avocat au Barreau de Casablanca",
-      "lead": "Maître Abdelkader Fejjar reçoit particuliers, commerçants et entreprises au 40, rue Abou Rakrak, à Benjdia. Les échanges se font en français ou en arabe.",
+      "lead": "Conseil et représentation en justice pour les particuliers, les commerçants et les entreprises.",
       "appeler": "Appeler le 05 22 44 73 51",
       "alt": "Le tribunal de première instance de Casablanca, place Mohammed V"
     },
@@ -498,7 +484,7 @@
           "v": "Employeurs et salariés"
         },
         "recouvrement": {
-          "n": "Recouvrement de créances",
+          "n": "Recouvrement précontentieux et contentieux",
           "l": "Mise en demeure, injonction de payer, assignation, exécution forcée.",
           "v": "Amiable et judiciaire"
         },
@@ -554,10 +540,6 @@
       "p1": "Maître Abdelkader Fejjar est avocat au Barreau de Casablanca. Le cabinet reçoit des particuliers, des commerçants et des entreprises.",
       "p2": "Les échanges avec le client se font en français ou en arabe. Les procédures devant les juridictions marocaines se déroulent en arabe.",
       "faits": [
-        {
-          "k": "Barreau",
-          "v": "Casablanca"
-        },
         {
           "k": "Adresse",
           "v": "40, rue Abou Rakrak, 2e étage, porte 6, Benjdia"

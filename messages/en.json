@@ -217,23 +217,9 @@
     "p3": "The office acts for private clients, particularly in family and criminal matters, as well as for entrepreneurs and companies.",
     "valeursEyebrow": "Values",
     "valeursTitle": "What clients can expect",
-    "valeurs": [
-      {
-        "t": "Professional secrecy",
-        "d": "Information entrusted to the office is covered by professional secrecy."
-      },
-      {
-        "t": "Languages",
-        "d": "You can speak with the office in French or Arabic; proceedings before the Moroccan courts are conducted in Arabic."
-      },
-      {
-        "t": "Explanations",
-        "d": "Options and their consequences are explained in plain terms."
-      },
-      {
-        "t": "Updates",
-        "d": "Clients are kept informed of the progress of their case at every stage of the proceedings."
-      }
+    "valeursTexte": [
+      "Information entrusted to the office is covered by professional secrecy. You can speak with the office in French or Arabic; proceedings before the Moroccan courts are conducted in Arabic.",
+      "Options and their consequences are explained in plain terms, and clients are kept informed of the progress of their case at every stage of the proceedings."
     ]
   },
   "domainesPage": {
@@ -319,7 +305,7 @@
       },
       "droit-de-la-famille": {
         "nom": "Family law",
-        "resume": "Supporting individuals through family proceedings, with discretion and firmness.",
+        "resume": "Supporting individuals in family proceedings: divorce, child custody, maintenance, inheritance.",
         "description": "The firm assists its clients in all family law proceedings: divorce (by mutual consent or contested), child custody, maintenance, parentage and inheritance. Particular attention is paid to the human side of these cases, handled with the confidentiality they require.",
         "prestations": [
           "Divorce, by mutual consent or contested",
@@ -330,7 +316,7 @@
       },
       "droit-commercial-affaires": {
         "nom": "Commercial and business law",
-        "resume": "Handling company cases and supporting directors in their strategic decisions.",
+        "resume": "Company matters: companies, commercial contracts, disputes between partners, insolvency proceedings.",
         "description": "The firm assists directors, companies and investors with all their commercial and business law matters: company formation, commercial contracts, disputes between partners, recovery of commercial debts.",
         "prestations": [
           "Company formation and restructuring",
@@ -468,7 +454,7 @@
   "home": {
     "hero": {
       "h1": "Lawyer at the Casablanca Bar",
-      "lead": "Maître Abdelkader Fejjar sees private clients, shopkeepers and businesses at 40, rue Abou Rakrak, in Benjdia. You can speak with him in French or Arabic.",
+      "lead": "Advice and court representation for private clients, shopkeepers and businesses.",
       "appeler": "Call 05 22 44 73 51",
       "alt": "The court of first instance of Casablanca, place Mohammed V"
     },
@@ -484,7 +470,7 @@
           "v": "Employers and employees"
         },
         "recouvrement": {
-          "n": "Debt recovery",
+          "n": "Pre-litigation and litigation debt recovery",
           "l": "Formal notice, payment order, summons, enforcement.",
           "v": "Amicable and judicial"
         },
@@ -540,10 +526,6 @@
       "p1": "Maître Abdelkader Fejjar is a member of the Casablanca Bar. The office sees private clients, shopkeepers and businesses.",
       "p2": "You can speak with the office in French or Arabic. Proceedings before the Moroccan courts are conducted in Arabic.",
       "faits": [
-        {
-          "k": "Bar",
-          "v": "Casablanca"
-        },
         {
           "k": "Address",
           "v": "40, rue Abou Rakrak, 2nd floor, door 6, Benjdia"

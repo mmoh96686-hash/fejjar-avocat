@@ -33,6 +33,7 @@ export default async function DomainesPage({
 
   const t = await getTranslations("domainesPage");
   const td = await getTranslations("domains");
+  const tha = await getTranslations("home.domaines");
   const domaines = buildDomaines(
     td.raw("order") as string[],
     td.raw("items") as Record<string, { nom: string; resume: string; description: string; prestations: string[] }>
@@ -44,7 +45,7 @@ export default async function DomainesPage({
       <div className="wrap">
         <PageHead titre={t("heroTitle")} lead={t("heroDescription")} />
         <ul className="index-list">
-          {domaines.map((d) => (
+          {domaines.filter((d) => d.slug !== "autre").map((d) => (
             <li key={d.slug}>
               <a href={lp(locale, `/domaines/${d.slug}`)}>
                 <h2 className="index-list__name">{d.nom}</h2>
@@ -53,6 +54,10 @@ export default async function DomainesPage({
             </li>
           ))}
         </ul>
+        {/* « Autre » n'est pas un domaine : une phrase sous la liste, comme sur l'accueil */}
+        <p className="domaines__autre">
+          <a className="link" href={lp(locale, "/domaines/autre")}>{tha("autre")}</a>
+        </p>
       </div>
     </div>
   );
