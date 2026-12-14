@@ -58,5 +58,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return Object.values(urls).map((url) => ({ url, lastModified, alternates: { languages } }));
   });
 
-  return [...staticRoutes, ...domaineRoutes, ...blogRoutes];
+  // les articles écrits seulement en arabe (ou en anglais) : une seule adresse, sans autre langue
+  const seulsRoutes = (["en", "ar"] as const).flatMap((l) =>
+    getAllPosts(l)
+      .filter((p) => p.sansFrancais)
+      .map((p) => {
+        const url = `${CABINET.siteUrl}/${l}/blog/${p.slug}`;
+        return { url, lastModified: new Date(p.updated ?? p.date), alternates: { languages: { [l]: url, "x-default": url } } };
+      })
+  );
+
+  return [...staticRoutes, ...domaineRoutes, ...blogRoutes, ...seulsRoutes];
 }

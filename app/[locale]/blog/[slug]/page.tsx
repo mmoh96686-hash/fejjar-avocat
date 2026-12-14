@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
 import { CABINET } from "@/lib/constants";
-import { getAllPosts, getPostBySlug, getRelated, renderMarkdown, formatDate } from "@/lib/blog";
+import { getAllPosts, getPostBySlug, getRelated, renderMarkdown, formatDate, existeAilleurs } from "@/lib/blog";
 import { lp } from "@/lib/paths";
 import { PageHead } from "@/components/site/PageHead";
 import { FilAriane } from "@/components/site/FilAriane";
 
-export function generateStaticParams() {
-  return getAllPosts("fr").map((p) => ({ slug: p.slug }));
+// du haut vers le bas : chaque langue a ses articles (ceux écrits seulement en arabe compris)
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  return getAllPosts(params.locale as Locale).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -27,6 +28,16 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
   });
+
+  // Article écrit seulement dans cette langue : il est sa propre référence, sans autre langue.
+  if (post.sansFrancais) {
+    const ici = `${CABINET.siteUrl}/${locale}/blog/${slug}`;
+    return {
+      ...base,
+      alternates: { canonical: ici, languages: { [locale]: ici, "x-default": ici } },
+      openGraph: { ...base.openGraph, type: "article", url: ici },
+    };
+  }
 
   // Article servi en français sur /en ou /ar faute de traduction : la page de référence est
   // la française, et cette copie n'est pas indexée (pas de contenu en double pour Google).
@@ -55,7 +66,11 @@ export default async function BlogPostPage({
   setRequestLocale(locale as Locale);
 
   const post = getPostBySlug(locale as Locale, slug);
-  if (!post) notFound();
+  // depuis le sélecteur de langue, un article sans version ici renvoie à la liste des articles
+  if (!post) {
+    if (existeAilleurs(slug)) redirect(lp(locale, "/blog"));
+    notFound();
+  }
 
   const t = await getTranslations("blogPage");
   const ts = await getTranslations("site");

@@ -24,7 +24,7 @@ function articles(label: string, dossier: string) {
         name: { label: "Titre", validation: { isRequired: true } },
         slug: {
           label: "Adresse de la page",
-          description: "Pour une traduction, reprendre exactement l'adresse de l'article français.",
+          description: "Pour une traduction, reprendre exactement l'adresse de l'article français. Pour un article écrit seulement en arabe, garder l'adresse proposée.",
         },
       }),
       excerpt: fields.text({ label: "Résumé (une ou deux phrases)", multiline: true, validation: { isRequired: true } }),

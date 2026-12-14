@@ -25,6 +25,9 @@ export type BlogPost = {
   content: string;
   /** True when this post is served in French because no translation exists yet in this language. */
   isFallback: boolean;
+  /** Écrit directement dans cette langue, sans version française (souhait du 14/12/2026 : le Maître
+   *  peut publier un article en arabe seulement). */
+  sansFrancais?: boolean;
 };
 
 function readDir(dir: string) {
@@ -62,7 +65,7 @@ export function getAllPosts(locale: Locale): BlogPost[] {
   const frFiles = readDir(DIRS.fr);
   const traduits = new Set(locale === "fr" ? [] : readDir(DIRS[locale]).map((f) => f.replace(/\.mdx$/, "")));
 
-  const posts = frFiles.flatMap((file) => {
+  const posts: (ReturnType<typeof readPost> & { isFallback: boolean; sansFrancais?: boolean })[] = frFiles.flatMap((file) => {
     const slug = file.replace(/\.mdx$/, "");
     const fr = readPost(DIRS.fr, file);
     if (fr.draft) return [];
@@ -74,10 +77,25 @@ export function getAllPosts(locale: Locale): BlogPost[] {
     return [{ ...fr, isFallback: locale !== "fr" }];
   });
 
+  // les articles écrits seulement dans cette langue (aucun fichier français de même adresse)
+  const frSlugs = new Set(frFiles.map((f) => f.replace(/\.mdx$/, "")));
+  if (locale !== "fr") {
+    for (const file of readDir(DIRS[locale])) {
+      if (frSlugs.has(file.replace(/\.mdx$/, ""))) continue;
+      const seul = readPost(DIRS[locale], file);
+      if (!seul.draft) posts.push({ ...seul, isFallback: false, sansFrancais: true });
+    }
+  }
+
   return posts
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(({ draft, ...p }) => p)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+/** Un article publié dans une autre langue, sans version dans celle-ci (pour renvoyer vers la liste). */
+export function existeAilleurs(slug: string): boolean {
+  return (["en", "ar"] as const).some((l) => getAllPosts(l).some((p) => p.slug === slug && p.sansFrancais));
 }
 
 export function getPostBySlug(locale: Locale, slug: string): BlogPost | undefined {
