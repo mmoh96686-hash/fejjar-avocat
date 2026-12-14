@@ -29,18 +29,18 @@ const contentSecurityPolicy = [
   ...(isDev || process.env.TEST_RESEAU_LOCAL === "1" ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
-// L'espace d'administration (Keystatic) parle à GitHub depuis le navigateur :
+// L'espace d'administration (Keystatic) parle à Keystatic Cloud et à GitHub depuis le navigateur :
 // une politique à part, limitée à /keystatic, qui n'est jamais indexé.
 const adminSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data: https://avatars.githubusercontent.com https://raw.githubusercontent.com",
+  "img-src 'self' blob: data: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://keystatic.cloud https://*.keystatic.cloud",
   "font-src 'self' data:",
-  `connect-src 'self' https://api.github.com https://github.com${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://api.keystatic.cloud https://keystatic.cloud https://api.github.com https://github.com${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://github.com",
+  "form-action 'self' https://github.com https://keystatic.cloud",
   "frame-ancestors 'none'",
 ].join("; ");
 

@@ -1,13 +1,12 @@
 import { config, collection, fields } from "@keystatic/core";
-import { adminEnLigne } from "./lib/admin";
+import { adminCloud, adminEnLigne, PROJET_CLOUD } from "./lib/admin";
 
 /*
   L'espace d'administration des articles (/admin, qui mène à /keystatic).
   - En local (npm run dev), Keystatic écrit directement dans les fichiers du dossier content/.
-  - En ligne, il enregistre chaque article dans le dépôt GitHub : l'administrateur se connecte
-    avec son compte GitHub, et Vercel republie le site après chaque enregistrement.
-    Ce mode s'active dès que les variables KEYSTATIC_* sont définies sur Vercel
-    (voir _prive/OWNER-TODO.md).
+  - En ligne, avec Keystatic Cloud (lib/admin.ts, PROJET_CLOUD) : le Maître se connecte sur
+    keystatic.cloud sans compte GitHub ; chaque article enregistré devient un commit dans le dépôt,
+    et Vercel republie le site (voir _prive/OWNER-TODO.md).
   Un article coché « Brouillon » reste invisible sur le site.
 */
 const enLigne = adminEnLigne;
@@ -53,7 +52,12 @@ function articles(label: string, dossier: string) {
 }
 
 export default config({
-  storage: enLigne ? { kind: "github", repo: "mmoh96686-hash/fejjar-avocat" } : { kind: "local" },
+  storage: adminCloud
+    ? { kind: "cloud" }
+    : enLigne
+      ? { kind: "github", repo: "mmoh96686-hash/fejjar-avocat" }
+      : { kind: "local" },
+  ...(adminCloud ? { cloud: { project: PROJET_CLOUD } } : {}),
   ui: { brand: { name: "Cabinet Fejjar — articles" } },
   collections: {
     articlesFr: articles("Articles en français", "content/blog"),
