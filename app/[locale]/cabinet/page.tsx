@@ -32,11 +32,12 @@ export default async function CabinetPage({
   setRequestLocale(locale as Locale);
 
   const t = await getTranslations("cabinetPage");
-  const tm = await getTranslations("method");
+  // une seule méthode sur le site : les trois étapes de l'accueil (relecture « conseil » du 14/12/2026)
+  const tm = await getTranslations("home.methode");
   const th = await getTranslations("home.cabinet");
   const ts = await getTranslations("site");
   const valeurs = t.raw("valeurs") as { t: string; d: string }[];
-  const etapes = tm.raw("steps") as { num: string; title: string; text: string }[];
+  const etapes = tm.raw("etapes") as { t: string; p: string }[];
   const faits = th.raw("faits") as { k: string; v: string; latin?: boolean }[];
 
   return (
@@ -83,13 +84,15 @@ export default async function CabinetPage({
         </section>
 
         <section className="page-block" aria-labelledby="methode-h">
-          <h2 id="methode-h">{tm("title")}</h2>
-          <ol className="steps-list">
-            {etapes.map((e) => (
-              <li key={e.num}>
-                <span className="num">{e.num}</span>
-                <h3>{e.title}</h3>
-                <p>{e.text}</p>
+          <h2 id="methode-h">{tm("h2")}</h2>
+          <ol className="fil-etapes">
+            {etapes.map((e, i) => (
+              <li key={e.t}>
+                <span className="fil-etapes__num" aria-hidden="true">{i + 1}</span>
+                <div className="fil-etapes__texte">
+                  <h3>{e.t}</h3>
+                  <p>{e.p}</p>
+                </div>
               </li>
             ))}
           </ol>

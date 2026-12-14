@@ -14,8 +14,8 @@
   "meta": {
     "titleDefault": "Maître Abdelkader Fejjar — Lawyer at the Casablanca Bar",
     "titleTemplate": "%s — Maître Abdelkader Fejjar",
-    "description": "Law firm based in Casablanca. Employment law, debt recovery, family, commercial, criminal, civil and real estate law. Careful handling, defence and follow-up of your case, in full confidentiality.",
-    "ogDescription": "Law firm based in Casablanca. Careful handling, defence and follow-up of your case, in full confidentiality.",
+    "description": "Office of Maître Abdelkader Fejjar, member of the Casablanca Bar: employment, debt recovery, family, commercial, criminal, civil and property law.",
+    "ogDescription": "Maître Abdelkader Fejjar, member of the Casablanca Bar. Legal advice and court representation.",
     "keywords": [
       "lawyer Casablanca",
       "law firm Casablanca",
@@ -106,7 +106,7 @@
   ],
   "blogPage": {
     "eyebrow": "Blog",
-    "title": "Legal guidance and news.",
+    "title": "Articles from the office",
     "description": "Articles to help you understand your rights and plan your next steps, written by the firm.",
     "backToBlog": "Back to the blog",
     "frenchOnlyNotice": "This article is currently available in French only. Its English version will be published soon.",
@@ -120,8 +120,8 @@
   },
   "contactPage": {
     "eyebrow": "Contact",
-    "title": "Book an appointment with the firm.",
-    "description": "Describe your situation by email or WhatsApp; a member of the firm will get back to you within 24 working hours.",
+    "title": "Book an appointment",
+    "description": "Describe your situation using the form, by phone or on WhatsApp. The office will get back to you to arrange an appointment.",
     "mapTitle": "Where to find the firm",
     "mapNotice": "The map is provided by Google Maps. It only loads when you ask, because displaying it sends browsing data to Google.",
     "mapLoad": "Show the map",
@@ -142,7 +142,7 @@
     "submit": "Send my request",
     "sending": "Sending",
     "successTitle": "Your request has been sent.",
-    "successText": "The firm will get back to you as soon as possible, usually within 24 working hours.",
+    "successText": "The office will get back to you to arrange an appointment.",
     "errorText": "Something went wrong. Please try again or contact us by telephone.",
     "errors": {
       "nom": "Please enter your full name.",
@@ -183,8 +183,8 @@
       "outro": "Please let me know your availability."
     },
     "chat": {
-      "headerStatus": "Online",
-      "greeting1": "Hello 👋",
+      "headerStatus": "Monday to Friday, 9 am – 5 pm",
+      "greeting1": "Hello,",
       "greeting2": "Welcome to the {nom} firm. I'll help you prepare your request before putting you in touch on WhatsApp.",
       "askDomain": "Which practice area does your request concern?",
       "askName": "Very well. Could you give me your full name?",
@@ -208,36 +208,36 @@
     "nouvelOnglet": "opens in a new tab"
   },
   "cabinetPage": {
-    "heroTitle": "One lawyer, one method, constant rigour.",
-    "heroDescription": "The firm of Maître Abdelkader Fejjar assists a demanding clientele in Casablanca, in civil, criminal and business law, with rigour and discretion.",
+    "heroTitle": "The office of Maître Abdelkader Fejjar",
+    "heroDescription": "Maître Abdelkader Fejjar is a member of the Casablanca Bar. The office handles civil, criminal and business law matters.",
     "parcoursEyebrow": "Background",
-    "parcoursTitle": "A practice built in the field.",
-    "p1": "Maître Abdelkader Fejjar practises at the Casablanca Bar with constant rigour and seriousness. His practice was built in direct contact with cases: hearings, negotiations, drafting of deeds and handling of strategic cases, for individuals as well as companies.",
-    "p2": "This hands-on practice shapes a pragmatic approach to law: understanding the human and economic stakes of each case precisely before defining the most suitable legal strategy.",
-    "p3": "The firm acts both for individuals facing family or criminal proceedings and for entrepreneurs and companies looking for reliable, careful legal support over the long term.",
+    "parcoursTitle": "The office's practice",
+    "p1": "Maître Abdelkader Fejjar practises at the Casablanca Bar. His practice covers court hearings, negotiation and drafting legal documents, for private clients as well as businesses.",
+    "p2": "Before taking any step, the office reviews the documents in the file and explains the possible options and their consequences to the client.",
+    "p3": "The office acts for private clients, particularly in family and criminal matters, as well as for entrepreneurs and companies.",
     "valeursEyebrow": "Values",
-    "valeursTitle": "The principles behind every case.",
+    "valeursTitle": "What clients can expect",
     "valeurs": [
       {
-        "t": "Rigour",
-        "d": "Every case receives a precise legal analysis, without approximation."
+        "t": "Professional secrecy",
+        "d": "Information entrusted to the office is covered by professional secrecy."
       },
       {
-        "t": "Discretion",
-        "d": "Professional secrecy is an absolute requirement, in all circumstances."
+        "t": "Languages",
+        "d": "You can speak with the office in French or Arabic; proceedings before the Moroccan courts are conducted in Arabic."
       },
       {
-        "t": "Clarity",
-        "d": "Plain language and options explained simply, without needless jargon."
+        "t": "Explanations",
+        "d": "Options and their consequences are explained in plain terms."
       },
       {
-        "t": "Commitment",
-        "d": "A determined defence of the client's interests at every stage of the procedure."
+        "t": "Updates",
+        "d": "Clients are kept informed of the progress of their case at every stage of the proceedings."
       }
     ]
   },
   "domainesPage": {
-    "heroTitle": "Legal support covering most of your needs.",
+    "heroTitle": "Areas of practice",
     "heroDescription": "The firm handles, defends and follows cases for individuals, entrepreneurs and companies in Casablanca.",
     "autresTitle": "Other practice areas"
   },
@@ -298,10 +298,10 @@
       "droit-du-travail": {
         "nom": "Employment law",
         "resume": "Handling and representation in employment matters, for employers and employees.",
-        "description": "The firm assists employers and employees on all questions related to the employment contract: termination, dismissal, harassment, collective bargaining and representation before the labour courts.",
+        "description": "The firm assists employers and employees on all questions related to the employment contract: termination, dismissal, harassment, collective bargaining and representation before the social chambers of the courts of first instance.",
         "prestations": [
           "Dismissal and termination of contract",
-          "Labour court litigation",
+          "Employment litigation before the social chamber",
           "Drafting of employment contracts",
           "Internal regulations and collective bargaining"
         ]
@@ -341,7 +341,7 @@
       },
       "droit-penal": {
         "nom": "Criminal law",
-        "resume": "A careful criminal defence, from police custody to the final decision.",
+        "resume": "Criminal defence and assistance, from police custody to the final decision.",
         "description": "The firm defends people who are prosecuted or who are victims of criminal offences, at every stage of the procedure: police custody, investigation, hearing, appeals. Every case is handled with the same rigour.",
         "prestations": [
           "Assistance during police custody",
@@ -366,7 +366,7 @@
         "resume": "Securing transactions and resolving property disputes for individuals and investors.",
         "description": "The firm acts upstream to secure property transactions — sale, co-ownership, lease — and downstream to resolve disputes: neighbourhood conflicts, tenancy litigation, expropriation, hidden defects.",
         "prestations": [
-          "Drafting and review of deeds of sale",
+          "Legal review of preliminary agreements and deeds of sale",
           "Commercial and residential leases",
           "Co-ownership disputes",
           "Expropriation and compensation"
@@ -403,7 +403,7 @@
       "code": "en"
     },
     "close": {
-      "h2": "Book an appointment with the firm",
+      "h2": "Book an appointment",
       "ligne": "Monday to Friday, 9 a.m. to 5 p.m. Telephone: 05 22 44 73 51."
     },
     "footer": {
@@ -468,7 +468,7 @@
   "home": {
     "hero": {
       "h1": "Lawyer at the Casablanca Bar",
-      "lead": "Maître Abdelkader Fejjar receives individuals, traders and companies at 40, rue Abou Rakrak, in Benjdia. Exchanges take place in French or Arabic.",
+      "lead": "Maître Abdelkader Fejjar sees private clients, shopkeepers and businesses at 40, rue Abou Rakrak, in Benjdia. You can speak with him in French or Arabic.",
       "appeler": "Call 05 22 44 73 51",
       "alt": "The court of first instance of Casablanca, place Mohammed V"
     },
@@ -537,8 +537,8 @@
     },
     "cabinet": {
       "h2": "The firm of Maître Fejjar",
-      "p1": "Maître Abdelkader Fejjar is a lawyer at the Casablanca Bar. The firm receives individuals, traders and companies.",
-      "p2": "Exchanges with clients take place in French or Arabic. Proceedings before the Moroccan courts are conducted in Arabic.",
+      "p1": "Maître Abdelkader Fejjar is a member of the Casablanca Bar. The office sees private clients, shopkeepers and businesses.",
+      "p2": "You can speak with the office in French or Arabic. Proceedings before the Moroccan courts are conducted in Arabic.",
       "faits": [
         {
           "k": "Bar",
@@ -575,7 +575,7 @@
         },
         {
           "q": "In which language are cases handled?",
-          "a": "In Arabic, the working language of the Moroccan courts. Exchanges with the client can take place in French."
+          "a": "In Arabic, the working language of the Moroccan courts. You can speak with the office in French."
         },
         {
           "q": "Which documents should I bring to the first appointment?",

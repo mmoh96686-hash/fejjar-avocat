@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { lp } from "@/lib/paths";
+import { aPortrait } from "@/lib/portrait";
 
 type Fait = { k: string; v: string; latin?: boolean };
 
@@ -10,6 +11,8 @@ export async function Cabinet() {
   const locale = await getLocale();
   const t = await getTranslations("home.cabinet");
   const faits = t.raw("faits") as Fait[];
+  // sans photo, les faits sont déjà dans le héros : on ne les répète pas ici
+  const avecFaits = aPortrait();
 
   return (
     <section className="section" id="cabinet" aria-labelledby="cabinet-h">
@@ -24,6 +27,7 @@ export async function Cabinet() {
             <a className="link" href={lp(locale, "/cabinet")}>{t("lien")}</a>
           </p>
         </div>
+        {avecFaits && (
         <div className="cabinet-faits span-5 start-8">
           <dl className="facts-list">
             {faits.map((f) => (
@@ -34,6 +38,7 @@ export async function Cabinet() {
             ))}
           </dl>
         </div>
+        )}
       </div>
     </section>
   );

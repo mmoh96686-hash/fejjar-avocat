@@ -497,3 +497,50 @@ html[data-theme="light"] .etat-ouverture[data-etat="ouvert"] { color: #2f6b3c; }
 .introuvable__texte { color: var(--muted); max-width: 56ch; font-size: var(--t-lead, 19px); }
 
 .field__optionnel { font-weight: 400; color: var(--muted); font-size: 0.9em; }
+
+/* ---------------------------------------------------------------- relecture « conseil » du 14/12/2026
+   Ce qui faisait « site généré » : un cadre vide dans le héros, des rayons d'angle tous différents,
+   des pastilles, le verre posé partout, l'or sur les décors plutôt que sur l'action, la poussière
+   derrière le texte. Le parti du propriétaire (noir cassé, or, verre sur trois surfaces) est gardé. */
+:root { --rayon: 16px; --poussiere-legere: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Cg fill='%23d2ae62'%3E%3Ccircle cx='257.2' cy='345.3' r='1.32' fill-opacity='0.47'/%3E%3Ccircle cx='347.7' cy='117.0' r='1.79' fill-opacity='0.49'/%3E%3Ccircle cx='113.6' cy='144.8' r='1.87' fill-opacity='0.69'/%3E%3Ccircle cx='86.2' cy='371.0' r='1.68' fill-opacity='0.74'/%3E%3Ccircle cx='327.5' cy='326.4' r='1.71' fill-opacity='0.66'/%3E%3Ccircle cx='345.3' cy='198.3' r='1.16' fill-opacity='0.69'/%3E%3Ccircle cx='221.4' cy='377.8' r='1.41' fill-opacity='0.85'/%3E%3Ccircle cx='84.7' cy='206.9' r='1.61' fill-opacity='0.72'/%3E%3Ccircle cx='97.3' cy='157.2' r='1.38' fill-opacity='0.66'/%3E%3Ccircle cx='174.8' cy='369.5' r='1.12' fill-opacity='0.77'/%3E%3Ccircle cx='278.6' cy='357.7' r='1.74' fill-opacity='0.55'/%3E%3Ccircle cx='312.5' cy='214.5' r='1.24' fill-opacity='0.68'/%3E%3Ccircle cx='270.3' cy='334.3' r='1.27' fill-opacity='0.77'/%3E%3Ccircle cx='236.5' cy='179.8' r='1.74' fill-opacity='0.74'/%3E%3C/g%3E%3C/svg%3E"); }
+html[data-theme="light"] { --poussiere-legere: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Cg fill='%23a07c34'%3E%3Ccircle cx='257.2' cy='345.3' r='1.32' fill-opacity='0.47'/%3E%3Ccircle cx='347.7' cy='117.0' r='1.79' fill-opacity='0.49'/%3E%3Ccircle cx='113.6' cy='144.8' r='1.87' fill-opacity='0.69'/%3E%3Ccircle cx='86.2' cy='371.0' r='1.68' fill-opacity='0.74'/%3E%3Ccircle cx='327.5' cy='326.4' r='1.71' fill-opacity='0.66'/%3E%3Ccircle cx='345.3' cy='198.3' r='1.16' fill-opacity='0.69'/%3E%3Ccircle cx='221.4' cy='377.8' r='1.41' fill-opacity='0.85'/%3E%3Ccircle cx='84.7' cy='206.9' r='1.61' fill-opacity='0.72'/%3E%3Ccircle cx='97.3' cy='157.2' r='1.38' fill-opacity='0.66'/%3E%3Ccircle cx='174.8' cy='369.5' r='1.12' fill-opacity='0.77'/%3E%3Ccircle cx='278.6' cy='357.7' r='1.74' fill-opacity='0.55'/%3E%3Ccircle cx='312.5' cy='214.5' r='1.24' fill-opacity='0.68'/%3E%3Ccircle cx='270.3' cy='334.3' r='1.27' fill-opacity='0.77'/%3E%3Ccircle cx='236.5' cy='179.8' r='1.74' fill-opacity='0.74'/%3E%3C/g%3E%3C/svg%3E"); }
+/* la poussière d'or pleine dans le héros et le bas de page ; ailleurs, plus clairsemée, loin du texte */
+body { background-image: var(--poussiere-legere); }
+/* un seul rayon pour les vitres ; plus de reflet ajouté par-dessus la bordure */
+.verre-panneau, .verre-bloc, .hero__portrait { border-radius: var(--rayon); }
+@media (max-width: 639px) { .verre-panneau { border-radius: var(--rayon); } }
+.verre-panneau::before, html[data-theme="light"] .verre-panneau::before { content: none; }
+.verre-panneau { box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 30px 60px -30px rgb(0 0 0 / .6); }
+/* les faits du cabinet à la place du portrait, tant que la photo n'est pas arrivée */
+.hero__faits { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line-strong); }
+.hero__faits > div { display: grid; grid-template-columns: minmax(6.5rem, 2fr) minmax(0, 3fr); column-gap: var(--s-5); align-items: baseline; padding-block: var(--s-4); border-top: 0; border-bottom: 1px solid var(--line); }
+.hero__faits dt { font-size: var(--t-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+html[dir="rtl"] .hero__faits dt { letter-spacing: 0; text-transform: none; }
+.hero__faits dd { margin: 0; }
+@media (min-width: 900px) { .hero__faits { grid-column: 2; grid-row: 1; align-self: center; } }
+@media (max-width: 899px) { .hero__faits { order: 2; margin-top: var(--s-7); } }
+/* l'or va à l'action : le bouton principal est doré sur le sombre (noir sur le clair, inchangé) */
+:root:not([data-theme="light"]) { --p-action: #d2ae62; --p-action-ink: #181613; --p-inv-action: #d2ae62; --p-inv-action-ink: #181613; }
+/* les numéros d'étape en ivoire, le fil en filet neutre */
+.fil-etapes__num { color: var(--ink); }
+.fil-etapes::before { background: var(--line-strong); }
+/* le filtre des articles : des onglets soulignés, comme la navigation, au lieu de pastilles */
+.filtre-articles { gap: 4px 24px; border-bottom: 1px solid var(--line); }
+.filtre-articles__choix { padding: 10px 0; border: 0; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); }
+.filtre-articles__choix:hover { color: var(--ink); }
+.filtre-articles__choix[aria-pressed="true"] { background: none; color: var(--ink); border-bottom-color: var(--accent); }
+/* le panneau des préférences et le retour en haut : des surfaces pleines, sans verre */
+.prefs__panneau { border-radius: 12px; background: var(--noir-casse); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.retour-haut { background: var(--noir-casse); box-shadow: 0 10px 24px -12px rgb(0 0 0 / .5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-theme="light"] .retour-haut { box-shadow: 0 10px 24px -14px rgb(70 52 20 / .35); }
+/* sur téléphone, la barre « Prendre rendez-vous » suffit : pas de bouton flottant par-dessus le texte */
+@media (max-width: 639px) { .retour-haut { display: none; } }
+/* la dernière demande de rendez-vous ne se répète pas sous un formulaire de rendez-vous */
+:root:has(main .form) .closing__cta { display: none; }
+/* ouvert : la couleur de la marque, plus de vert hors palette */
+.etat-ouverture[data-etat="ouvert"], html[data-theme="light"] .etat-ouverture[data-etat="ouvert"] { color: var(--accent); }
+/* téléphone : le bouton « Prendre rendez-vous » de la barre du haut cède la place au menu ; la barre du bas, le formulaire de /contact et le héros portent déjà cette action */
+@media (max-width: 639px) { .nav__actions .btn--primary { display: none; } }
+/* clair : lor foncé natteint pas 4,5:1 en petit texte ; la phrase en encre, le point en or */
+html[data-theme="light"] .etat-ouverture[data-etat="ouvert"] { color: var(--ink); }
+html[data-theme="light"] .etat-ouverture[data-etat="ouvert"] .etat-ouverture__point { background: var(--accent); }

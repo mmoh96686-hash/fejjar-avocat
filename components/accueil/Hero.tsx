@@ -1,21 +1,22 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CABINET } from "@/lib/constants";
 import { Fleche } from "@/components/site/Fleche";
+import { aPortrait, PORTRAIT } from "@/lib/portrait";
+
+type Fait = { k: string; v: string; latin?: boolean };
 
 /**
  * Le héros : sur le noir cassé parsemé d'or, un grand panneau de verre dépoli
  * aux coins arrondis (le fond doré se devine flouté à travers), qui porte les mots.
  */
-/** Le portrait professionnel du Maître : il suffit de déposer ce fichier pour qu'il s'affiche. */
-const PORTRAIT = "/assets/img/portrait-maitre.webp";
 
 export async function Hero() {
-  const portrait = existsSync(path.join(process.cwd(), "public", PORTRAIT));
+  const portrait = aPortrait();
   const locale = await getLocale();
   const t = await getTranslations("home.hero");
   const ts = await getTranslations("site");
+  const tc = await getTranslations("home.cabinet");
+  const faits = tc.raw("faits") as Fait[];
 
   // data-enter="off" : sans animation d'entrée, le titre s'affiche 2 s plus tôt sur un téléphone lent (audit du 13/12/2026).
   return (
@@ -23,17 +24,22 @@ export async function Hero() {
       <div className="wrap">
         <div className="hero-text">
           <div className="verre-panneau">
-            {/* la place du portrait : vide, elle porte le monogramme FA en attendant la vraie photo */}
-            <figure className={portrait ? "hero__portrait" : "hero__portrait hero__portrait--vide"} aria-hidden={portrait ? undefined : true}>
-              {portrait ? (
+            {/* la place du portrait : tant que la photo n'est pas arrivée, elle porte les faits du cabinet
+                (relecture « conseil » du 14/12/2026 : un cadre vide avec un logo estompé se lisait « image manquante ») */}
+            {portrait ? (
+              <figure className="hero__portrait">
                 <img src={PORTRAIT} alt={ts("portraitAlt")} width={800} height={1000} fetchPriority="high" />
-              ) : (
-                <>
-                  <img className="logo-fa--sombre" src="/assets/img/logo-fa.webp" alt="" width={96} height={61} />
-                  <img className="logo-fa--clair" src="/assets/img/logo-fa-clair.webp" alt="" width={96} height={61} />
-                </>
-              )}
-            </figure>
+              </figure>
+            ) : (
+              <dl className="hero__faits facts-list">
+                {faits.map((f) => (
+                  <div key={f.k}>
+                    <dt>{f.k}</dt>
+                    <dd>{f.latin ? <span className="latin" lang="fr">{f.v}</span> : f.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <div className="hero__text">
               <h1 id="hero-h">{t("h1")}</h1>
               <p className="hero__lead">{t("lead")}</p>
