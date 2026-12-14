@@ -51,7 +51,9 @@ export default async function BlogPage({
       <FilAriane locale={locale} etapes={[{ cle: "nav.articles", chemin: "/blog" }]} />
       <div className="wrap">
         <PageHead titre={t("title")} lead={t("description")} />
-        <FiltreArticles articles={posts.map(carte)} tous={t("tous")} libelle={t("filtre")} />
+        {/* aucun article publié : une phrase, pas de filtre ni de liste vide */}
+        {tous.length === 0 && <p className="t-lead">{t("vide")}</p>}
+        {posts.length > 0 && <FiltreArticles articles={posts.map(carte)} tous={t("tous")} libelle={t("filtre")} />}
         {guides.length > 0 && (
           <section className="guides" aria-labelledby="guides-h">
             <h2 id="guides-h">{t("guidesTitre")}</h2>

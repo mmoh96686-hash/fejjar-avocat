@@ -116,7 +116,8 @@
     "tous": "All",
     "filtre": "Filter by practice area",
     "guidesTitre": "Practical guides",
-    "guidesLead": "Step-by-step pointers to prepare a procedure."
+    "guidesLead": "Step-by-step pointers to prepare a procedure.",
+    "vide": "No articles have been published yet."
   },
   "contactPage": {
     "eyebrow": "Contact",
