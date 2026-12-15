@@ -58,7 +58,8 @@ export function Header() {
           {autres.map((autre) => (
             <a
               key={autre}
-              className="nav__link nav__langue"
+              // sur téléphone, la langue « de l'autre écriture » reste dans la barre (العربية, ou Français sur /ar)
+              className={`nav__link nav__langue${autre === (locale === "ar" ? "fr" : "ar") ? " nav__langue--barre" : ""}`}
               href={lp(autre, pathname)}
               lang={autre}
               hrefLang={autre}

@@ -111,14 +111,30 @@ export function getRelated(locale: Locale, post: BlogPost, max = 3): BlogPost[] 
 
 /**
  * Le rendu des articles : le Markdown normal (titres, gras, listes, liens), mais tout HTML
- * brut est affiché comme du texte. Un article modifié depuis l'admin ne peut donc pas
- * glisser de script ni de formulaire sur le site.
+ * brut est affiché comme du texte, et un lien ou une image n'est gardé que s'il mène vers
+ * https, mailto, tel ou une page du site (pas de javascript: ni de data:, relecture « conseil »
+ * du 15/12/2026). Un article modifié depuis l'admin ne peut donc pas glisser de script sur le site.
  */
-const echapper = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const echapper = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ADRESSE_SURE = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
+const sure = (url: string) => ADRESSE_SURE.test(url.trim());
 const rendu = new Marked({
   renderer: {
     html(token) {
       return echapper(token.text);
+    },
+    link(token) {
+      const texte = this.parser.parseInline(token.tokens);
+      if (!sure(token.href)) return texte;
+      const externe = /^https?:\/\//i.test(token.href.trim());
+      const titre = token.title ? ` title="${echapper(token.title)}"` : "";
+      const cible = externe ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `<a href="${echapper(token.href.trim())}"${titre}${cible}>${texte}</a>`;
+    },
+    image(token) {
+      if (!sure(token.href)) return echapper(token.text);
+      return `<img src="${echapper(token.href.trim())}" alt="${echapper(token.text)}" loading="lazy">`;
     },
   },
 });

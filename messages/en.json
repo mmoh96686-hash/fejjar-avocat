@@ -89,7 +89,7 @@
     },
     {
       "q": "Does the firm work outside Casablanca?",
-      "a": "The firm is based in Casablanca and appears before the courts of the region. Depending on their nature, some cases can be followed remotely; contact us to discuss it."
+      "a": "The firm is based in Casablanca; a lawyer registered with a Moroccan Bar may plead before courts throughout the Kingdom. Depending on their nature, some cases can be followed remotely; contact us to discuss it."
     },
     {
       "q": "In which language are cases handled?",
@@ -109,7 +109,7 @@
     "title": "Articles from the office",
     "description": "Articles to help you understand your rights and plan your next steps, written by the firm.",
     "backToBlog": "Back to the blog",
-    "frenchOnlyNotice": "This article is currently available in French only. Its English version will be published soon.",
+    "frenchOnlyNotice": "This article is available in French only.",
     "lecture": "{n} min read",
     "misAJour": "Updated on",
     "aLire": "Further reading",
@@ -122,7 +122,7 @@
   "contactPage": {
     "eyebrow": "Contact",
     "title": "Book an appointment",
-    "description": "Describe your situation using the form, by phone or on WhatsApp. The office will get back to you to arrange an appointment.",
+    "description": "Describe your situation using the form, by phone or on WhatsApp. The office will get back to you to arrange an appointment. Meetings are held in French or Arabic.",
     "mapTitle": "Where to find the firm",
     "mapNotice": "The map is provided by Google Maps. It only loads when you ask, because displaying it sends browsing data to Google.",
     "mapLoad": "Show the map",
@@ -254,11 +254,11 @@
     "eyebrow": "Your data",
     "title": "Privacy policy",
     "donneesTitle": "Data collected",
-    "donneesText": "When you use this website's contact form or its WhatsApp appointment service, the following data is collected: name, email address, telephone number, practice area concerned and the content of your message.",
+    "donneesText": "The data controller is Maître Abdelkader Fejjar, lawyer at the Casablanca Bar, 40, rue Abou Rakrak, 2nd floor, door 6, Benjdia, Casablanca. When you use this website's contact form or its WhatsApp appointment service, the following data is collected: name, email address, telephone number, practice area concerned and the content of your message. When the form is sent, your IP address is also used, temporarily, to protect the form against abusive submissions; it may appear in the host's technical logs.",
     "finaliteTitle": "Purpose of processing",
     "finaliteText": "This data is used by the firm solely to handle your appointment request and to contact you. It is never sold or used for any other purpose.",
     "destinatairesTitle": "Recipients and transfers outside Morocco",
-    "destinatairesText": "Your data is intended for the firm alone. To work, the website relies on technical providers that process it on the firm's behalf: Vercel Inc. (website hosting and audience measurement, United States), Resend (sending the form's emails, United States) and Google LLC (the firm's mailbox, Gmail, United States). Your data is therefore transferred outside Morocco; by sending the form, you expressly consent to this transfer, which serves only to handle your request.",
+    "destinatairesText": "Your data is intended for the firm alone. To work, the website relies on technical providers that process it on the firm's behalf: Vercel Inc. (website hosting and audience measurement, United States), Resend (sending the form's emails, United States) and Google LLC (the firm's mailbox, Gmail, United States). Your data is therefore transferred outside Morocco; by sending the form, you expressly consent to this transfer, which serves only to handle your request. If you choose to display the Google Maps map on the Contact page, Google LLC (United States) receives the usual browsing data, including your IP address.",
     "dureeTitle": "Retention period",
     "dureeText": "Data sent through the contact form is kept for as long as needed to handle your request, then archived in line with the legal obligations of the legal profession.",
     "droitsTitle": "Your rights",
@@ -307,7 +307,7 @@
       "droit-de-la-famille": {
         "nom": "Family law",
         "resume": "Supporting individuals in family proceedings: divorce, child custody, maintenance, inheritance.",
-        "description": "The firm assists its clients in all family law proceedings: divorce (by mutual consent or contested), child custody, maintenance, parentage and inheritance. Particular attention is paid to the human side of these cases, handled with the confidentiality they require.",
+        "description": "The firm assists its clients in all family law proceedings: divorce (by mutual consent or contested), child custody, maintenance, parentage and inheritance. These cases are covered by professional secrecy.",
         "prestations": [
           "Divorce, by mutual consent or contested",
           "Child custody and visiting rights",
@@ -329,7 +329,7 @@
       "droit-penal": {
         "nom": "Criminal law",
         "resume": "Criminal defence and assistance, from police custody to the final decision.",
-        "description": "The firm defends people who are prosecuted or who are victims of criminal offences, at every stage of the procedure: police custody, investigation, hearing, appeals. Every case is handled with the same rigour.",
+        "description": "The firm defends people who are prosecuted or who are victims of criminal offences, at every stage of the procedure: police custody, investigation, hearing, appeals.",
         "prestations": [
           "Assistance during police custody",
           "Criminal defence before the courts",
@@ -350,8 +350,8 @@
       },
       "droit-immobilier": {
         "nom": "Real estate law",
-        "resume": "Securing transactions and resolving property disputes for individuals and investors.",
-        "description": "The firm acts upstream to secure property transactions — sale, co-ownership, lease — and downstream to resolve disputes: neighbourhood conflicts, tenancy litigation, expropriation, hidden defects.",
+        "resume": "Advice on transactions and resolution of property disputes for individuals and investors.",
+        "description": "The firm advises its clients on property transactions — sale, co-ownership, lease — and downstream to resolve disputes: neighbourhood conflicts, tenancy litigation, expropriation, hidden defects.",
         "prestations": [
           "Legal review of preliminary agreements and deeds of sale",
           "Commercial and residential leases",
@@ -554,7 +554,7 @@
         },
         {
           "q": "Does the firm work outside Casablanca?",
-          "a": "The firm appears before the courts of the region. Depending on their nature, some cases can be followed remotely."
+          "a": "The firm is based in Casablanca; a lawyer registered with a Moroccan Bar may plead before courts throughout the Kingdom. Depending on their nature, some cases can be followed remotely."
         },
         {
           "q": "In which language are cases handled?",

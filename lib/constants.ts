@@ -9,7 +9,10 @@ export const CABINET = {
   titre: "Avocat au Barreau de Casablanca",
   ville: "Casablanca",
   pays: "Maroc",
-  adresse: "40, Rue Abou Rakrak, 2ème étage, N°6, Benjdia, Casablanca",
+  adresse: "40, rue Abou Rakrak, 2e étage, porte 6, Benjdia, Casablanca",
+  // la même adresse, écrite en arabe (une seule version sur /ar, relecture « conseil » du 15/12/2026)
+  adresseAr: "40، زنقة أبو رقراق، الطابق الثاني، رقم 6، بنجدية، الدار البيضاء",
+  adresseLignesAr: ["40، زنقة أبو رقراق، بنجدية", "الدار البيضاء"],
   // Requête de recherche Google Maps (adresse sans étage ni numéro de bureau,
   // pour un géocodage fiable).
   mapsQuery: "40 Rue Abou Rakrak Benjdia Casablanca",

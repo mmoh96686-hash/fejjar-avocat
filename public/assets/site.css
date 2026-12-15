@@ -613,3 +613,16 @@ html[dir="rtl"] .contact-list dt { letter-spacing: 0; text-transform: none; font
 }
 /* téléphone : le nom du domaine prend toute la largeur ; le public visé (colonne de droite) se lit sur la page du domaine */
 @media (max-width: 639px) { #domaines .rows__value { display: none; } #domaines .rows__name { font-size: 25px; } }
+
+/* téléphone et tablette : « العربية » (ou « Français » sur /ar) reste visible dans la barre, à côté du
+   menu, au lieu d'être cachée en bas du menu (relecture « conseil » du 15/12/2026) */
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions,
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; margin-right: 0; }
+  .nav:not(.is-open) .nav__actions > .nav__langue--barre { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); font-size: 15px; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle,
+  :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: 0; margin-right: 0; }
+  html[dir="rtl"] .nav:not(.is-open) .nav__actions,
+  html[dir="rtl"]:has(> body > nav.actionbar) .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .nav:not(.is-open) .nav__toggle { margin-left: 0; margin-right: 0; }
+}

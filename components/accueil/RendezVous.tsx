@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { CABINET, ITINERAIRE_URL } from "@/lib/constants";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { CarteAcces } from "./CarteAcces";
@@ -25,6 +25,7 @@ export async function CoordonneesEtFormulaire({
   const tc = await getTranslations("common");
   const ts = await getTranslations("site");
   const wa = `https://wa.me/${CABINET.whatsappNumber}`;
+  const ar = (await getLocale()) === "ar";
 
   return (
     <div className="grid grid--top">
@@ -58,7 +59,7 @@ export async function CoordonneesEtFormulaire({
           {avecAdresse && (<div>
             <dt>{t("adresse")}</dt>
             <dd>
-              <span className="latin" lang="fr">{CABINET.adresseLignes[0]}, {CABINET.adresseLignes[1]}</span>
+              {ar ? `${CABINET.adresseLignesAr[0]}، ${CABINET.adresseLignesAr[1]}` : <span className="latin" lang="fr">{CABINET.adresseLignes[0]}, {CABINET.adresseLignes[1]}</span>}
               <br />
               {tc("etage")}
               <br />

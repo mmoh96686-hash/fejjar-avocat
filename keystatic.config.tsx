@@ -41,9 +41,10 @@ function articles(label: string, dossier: string) {
       }),
       draft: fields.checkbox({
         label: "Brouillon",
-        description: "Coché : l'article n'apparaît pas sur le site, en attente de relecture.",
-        // décoché par défaut : un article déjà publié reste publié quand on le modifie
-        defaultValue: false,
+        description: "Coché : l'article n'apparaît pas sur le site. Décocher pour publier.",
+        // coché par défaut (relecture « conseil » du 15/12/2026) : un nouvel article n'est publié que
+        // lorsque le Maître décoche la case ; chaque fichier existant porte déjà sa valeur.
+        defaultValue: true,
       }),
       // pas d'images pour l'instant : elles seraient enregistrées hors du dossier public et s'afficheraient cassées
       content: fields.mdx({ label: "Texte de l'article", extension: "mdx", options: { image: false } }),

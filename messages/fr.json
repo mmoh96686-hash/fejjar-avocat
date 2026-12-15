@@ -103,7 +103,7 @@
     },
     {
       "q": "Le cabinet intervient-il en dehors de Casablanca ?",
-      "a": "Le cabinet est basé à Casablanca et intervient devant les juridictions de la région. Certains dossiers peuvent être suivis à distance selon leur nature ; contactez-nous pour en discuter."
+      "a": "Le cabinet est basé à Casablanca ; un avocat inscrit au Barreau peut plaider devant les juridictions de tout le Royaume. Certains dossiers peuvent être suivis à distance selon leur nature ; contactez-nous pour en discuter."
     },
     {
       "q": "Dans quelle langue les dossiers sont-ils traités ?",
@@ -268,11 +268,11 @@
     "eyebrow": "Vos données",
     "title": "Politique de confidentialité",
     "donneesTitle": "Données collectées",
-    "donneesText": "Lorsque vous utilisez le formulaire de contact ou le service de prise de rendez-vous WhatsApp de ce site, les données suivantes sont collectées : nom, adresse e-mail, numéro de téléphone, domaine juridique concerné et contenu de votre message.",
+    "donneesText": "Le responsable du traitement est Maître Abdelkader Fejjar, avocat au Barreau de Casablanca, 40, rue Abou Rakrak, 2e étage, porte 6, Benjdia, Casablanca. Lorsque vous utilisez le formulaire de contact ou le service de prise de rendez-vous WhatsApp de ce site, les données suivantes sont collectées : nom, adresse e-mail, numéro de téléphone, domaine juridique concerné et contenu de votre message. Lors de l'envoi du formulaire, votre adresse IP est aussi utilisée, temporairement, pour protéger le formulaire contre les envois abusifs ; elle peut figurer dans les journaux techniques de l'hébergeur.",
     "finaliteTitle": "Finalité du traitement",
     "finaliteText": "Ces données sont utilisées par le cabinet uniquement pour traiter votre demande de rendez-vous et vous recontacter. Elles ne sont ni vendues ni utilisées à d'autres fins.",
     "destinatairesTitle": "Destinataires et transferts hors du Maroc",
-    "destinatairesText": "Vos données sont destinées au seul cabinet. Pour fonctionner, le site fait appel à des prestataires techniques qui les traitent pour son compte : Vercel Inc. (hébergement du site et mesure d'audience, États-Unis), Resend (envoi des e-mails du formulaire, États-Unis) et Google LLC (messagerie du cabinet, Gmail, États-Unis). Vos données sont donc transférées hors du Maroc ; en envoyant le formulaire, vous consentez expressément à ce transfert, qui sert uniquement au traitement de votre demande.",
+    "destinatairesText": "Vos données sont destinées au seul cabinet. Pour fonctionner, le site fait appel à des prestataires techniques qui les traitent pour son compte : Vercel Inc. (hébergement du site et mesure d'audience, États-Unis), Resend (envoi des e-mails du formulaire, États-Unis) et Google LLC (messagerie du cabinet, Gmail, États-Unis). Vos données sont donc transférées hors du Maroc ; en envoyant le formulaire, vous consentez expressément à ce transfert, qui sert uniquement au traitement de votre demande. Si vous choisissez d'afficher le plan Google Maps sur la page Contact, Google LLC (États-Unis) reçoit les données habituelles de navigation, dont votre adresse IP.",
     "dureeTitle": "Durée de conservation",
     "dureeText": "Les données transmises via le formulaire de contact sont conservées pendant la durée nécessaire au traitement de votre demande, puis archivées conformément aux obligations légales applicables à la profession d'avocat.",
     "droitsTitle": "Vos droits",
@@ -299,7 +299,7 @@
       "droit-du-travail": {
         "nom": "Droit du travail",
         "resume": "Prise en charge et représentation en matière de relations de travail, pour employeurs et salariés.",
-        "description": "Le cabinet accompagne employeurs et salariés sur l'ensemble des questions liées au contrat de travail : rupture, licenciement, harcèlement, négociation collective et représentation devant les juridictions sociales.",
+        "description": "Le cabinet accompagne employeurs et salariés sur l'ensemble des questions liées au contrat de travail : rupture, licenciement, harcèlement, négociation collective et représentation devant les chambres sociales des tribunaux de première instance.",
         "prestations": [
           "Licenciement et rupture du contrat",
           "Contentieux du travail devant la chambre sociale",
@@ -321,7 +321,7 @@
       "droit-de-la-famille": {
         "nom": "Droit de la famille",
         "resume": "Accompagnement des particuliers dans les procédures familiales : divorce, garde des enfants, pension alimentaire, successions.",
-        "description": "Le cabinet accompagne ses clients dans l'ensemble des procédures relevant du droit de la famille : divorce (par consentement mutuel ou contentieux), garde des enfants, pension alimentaire, filiation et succession. Une attention particulière est portée à la dimension humaine de ces dossiers, traités avec la confidentialité qu'ils exigent.",
+        "description": "Le cabinet accompagne ses clients dans l'ensemble des procédures relevant du droit de la famille : divorce (par consentement mutuel ou contentieux), garde des enfants, pension alimentaire, filiation et succession. Ces dossiers sont couverts par le secret professionnel.",
         "prestations": [
           "Divorce, par consentement mutuel ou contentieux",
           "Garde et droit de visite des enfants",
@@ -343,7 +343,7 @@
       "droit-penal": {
         "nom": "Droit pénal",
         "resume": "Assistance et défense pénale, de la garde à vue jusqu'à la décision définitive.",
-        "description": "Le cabinet assure la défense des personnes poursuivies ou victimes d'infractions pénales, à tous les stades de la procédure : garde à vue, instruction, audience, voies de recours. Chaque dossier est traité avec la même exigence de rigueur.",
+        "description": "Le cabinet assure la défense des personnes poursuivies ou victimes d'infractions pénales, à tous les stades de la procédure : garde à vue, instruction, audience, voies de recours.",
         "prestations": [
           "Assistance en garde à vue",
           "Défense pénale devant les juridictions",
@@ -364,8 +364,8 @@
       },
       "droit-immobilier": {
         "nom": "Droit immobilier",
-        "resume": "Sécurisation des transactions et résolution des litiges immobiliers pour particuliers et investisseurs.",
-        "description": "Le cabinet intervient en amont pour sécuriser les transactions immobilières — vente, copropriété, bail — et en aval pour résoudre les litiges : conflits de voisinage, contentieux locatifs, expropriation, vices cachés.",
+        "resume": "Conseil lors des transactions et règlement des litiges immobiliers pour particuliers et investisseurs.",
+        "description": "Le cabinet conseille ses clients lors des transactions immobilières — vente, copropriété, bail — et en aval pour résoudre les litiges : conflits de voisinage, contentieux locatifs, expropriation, vices cachés.",
         "prestations": [
           "Audit juridique des compromis et actes de vente",
           "Baux commerciaux et d'habitation",
@@ -376,7 +376,7 @@
       "autre": {
         "nom": "Autre",
         "resume": "Le cabinet peut également prendre en charge d'autres matières juridiques, selon les besoins spécifiques de chaque client.",
-        "description": "Au-delà de ses domaines de prédilection, le cabinet accompagne ses clients sur d'autres questions juridiques ponctuelles ou spécifiques. Chaque demande fait l'objet d'une étude préalable afin de déterminer si le dossier peut être pris en charge directement ou orienté vers un confrère spécialisé.",
+        "description": "Au-delà de ses domaines d'intervention, le cabinet accompagne ses clients sur d'autres questions juridiques ponctuelles ou spécifiques. Chaque demande fait l'objet d'une étude préalable afin de déterminer si le dossier peut être pris en charge directement ou orienté vers un confrère spécialisé.",
         "prestations": [
           "Analyse préalable de votre demande",
           "Orientation vers le bon interlocuteur si nécessaire",
@@ -568,7 +568,7 @@
         },
         {
           "q": "Le cabinet intervient-il en dehors de Casablanca ?",
-          "a": "Le cabinet intervient devant les juridictions de la région. Selon leur nature, certains dossiers peuvent être suivis à distance."
+          "a": "Le cabinet est basé à Casablanca ; un avocat inscrit au Barreau peut plaider devant les juridictions de tout le Royaume. Selon leur nature, certains dossiers peuvent être suivis à distance."
         },
         {
           "q": "Dans quelle langue les dossiers sont-ils traités ?",

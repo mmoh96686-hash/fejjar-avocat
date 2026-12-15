@@ -53,7 +53,7 @@ function confirmation(langue: "fr" | "en" | "ar") {
       text: [
         "Hello,",
         "",
-        `The firm of ${CABINET.nom} has received your request. The firm will contact you as soon as possible, usually within 24 working hours, to set the date of the first meeting.`,
+        `The firm of ${CABINET.nom} has received your request. The firm will contact you as soon as possible to set the date of the first meeting.`,
         "",
         `If you need to add anything, you can call ${CABINET.telephone}, Monday to Friday, 9 a.m. to 5 p.m.`,
         "",
@@ -68,7 +68,7 @@ function confirmation(langue: "fr" | "en" | "ar") {
       text: [
         "مرحبًا،",
         "",
-        `توصّل مكتب ${CABINET.nomAr} بطلبكم. سيتصل بكم المكتب في أقرب الآجال، عادةً داخل 24 ساعة عمل، لتحديد موعد اللقاء الأول.`,
+        `توصّل مكتب ${CABINET.nomAr} بطلبكم. سيتصل بكم المكتب في أقرب الآجال لتحديد موعد اللقاء الأول.`,
         "",
         `لأي إضافة، يمكنكم الاتصال بالرقم ${CABINET.telephone}، من الاثنين إلى الجمعة، من 9 صباحًا إلى 5 مساءً.`,
         "",
@@ -82,7 +82,7 @@ function confirmation(langue: "fr" | "en" | "ar") {
     text: [
       "Bonjour,",
       "",
-      `Le cabinet de ${CABINET.nom} a bien reçu votre demande. Il vous recontactera dans les meilleurs délais, généralement sous 24 heures ouvrées, pour fixer la date du premier entretien.`,
+      `Le cabinet de ${CABINET.nom} a bien reçu votre demande. Il vous recontactera dans les meilleurs délais pour fixer la date du premier entretien.`,
       "",
       `Pour toute précision, vous pouvez appeler le ${CABINET.telephone}, du lundi au vendredi, de 9 h à 17 h.`,
       "",

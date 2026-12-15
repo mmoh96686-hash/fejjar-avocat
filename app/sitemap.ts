@@ -36,7 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/politique-confidentialite",
   ];
 
-  const staticRoutes = staticPaths.flatMap((p) => entry(p, now));
+  // la page Blog n'est annoncée qu'avec au moins un article publié
+  const avecArticles = getAllPosts("fr").length > 0 || getAllPosts("ar").length > 0;
+  const staticRoutes = staticPaths.filter((p) => p !== "/blog" || avecArticles).flatMap((p) => entry(p, now));
 
   const domaineRoutes = frMessages.domains.order.flatMap((slug) =>
     entry(`/domaines/${slug}`, now)

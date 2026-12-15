@@ -14,6 +14,12 @@ export async function generateStaticParams({ params }: { params: { locale: strin
   return getAllPosts(params.locale as Locale).map((p) => ({ slug: p.slug }));
 }
 
+const ANCIENS_ARTICLES: Record<string, string> = {
+  "divorce-consentement-mutuel-maroc": "droit-de-la-famille",
+  "licenciement-droits-salarie-maroc": "droit-du-travail",
+  "securiser-achat-immobilier-casablanca": "droit-immobilier",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -69,6 +75,10 @@ export default async function BlogPostPage({
   // depuis le sélecteur de langue, un article sans version ici renvoie à la liste des articles
   if (!post) {
     if (existeAilleurs(slug)) redirect(lp(locale, "/blog"));
+    // les trois articles retirés le 14/12/2026 : leurs anciennes adresses mènent au domaine voisin
+    // (redirection temporaire, qui cesse d'elle-même si un article republié reprend l'adresse)
+    const domaine = ANCIENS_ARTICLES[slug];
+    if (domaine) redirect(lp(locale, `/domaines/${domaine}`));
     notFound();
   }
 

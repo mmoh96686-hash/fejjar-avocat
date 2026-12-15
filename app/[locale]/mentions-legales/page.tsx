@@ -41,7 +41,7 @@ export default async function MentionsLegalesPage({
           <h2>{t("editeurTitle")}</h2>
           <p>{t("editeurText")}</p>
           <p>
-            <span className="latin" lang="fr">{CABINET.adresse}</span>
+            {locale === "ar" ? CABINET.adresseAr : <span className="latin" lang="fr">{CABINET.adresse}</span>}
             <br />
             <bdi dir="ltr">{CABINET.telephone}</bdi>
             <br />

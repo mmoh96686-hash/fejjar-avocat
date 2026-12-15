@@ -20,6 +20,8 @@ export async function generateMetadata({
     pathname: "/blog",
     title: t("eyebrow"),
     description: t("description"),
+    // sans article publié, la page n'a rien à montrer à Google (relecture « conseil » du 15/12/2026)
+    noIndex: getAllPosts(locale as Locale).length === 0,
   });
 }
 
